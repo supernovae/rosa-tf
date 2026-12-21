@@ -108,30 +108,11 @@ resource "null_resource" "validate_gitops_config" {
 # Data Sources
 #------------------------------------------------------------------------------
 
-data "aws_availability_zones" "available" {
-  state = "available"
+module "automatic_azs" {
+  source = "../../modules/networking/availability-zones"
+  count  = !local.is_byo_vpc && var.availability_zones == null ? 1 : 0
 
-  # Filter to only AZs that are fully opted-in (excludes Local Zones, Wavelength, etc.)
-  filter {
-    name   = "opt-in-status"
-    values = ["opt-in-not-required"]
-  }
-}
-
-# Filter AZs that support the instance types we need (proxy for NAT Gateway support)
-# AZs like us-east-1e don't support NAT Gateway or many instance types
-data "aws_ec2_instance_type_offerings" "available" {
-  filter {
-    name   = "instance-type"
-    values = ["m6i.xlarge"] # Standard ROSA worker type
-  }
-
-  filter {
-    name   = "location"
-    values = data.aws_availability_zones.available.names
-  }
-
-  location_type = "availability-zone"
+  az_count = local.az_count
 }
 
 data "aws_caller_identity" "current" {}
@@ -184,19 +165,8 @@ locals {
   partition   = data.aws_partition.current.partition
   is_govcloud = local.partition == "aws-us-gov"
 
-  # AZs that support both general availability AND required instance types
-  # This filters out AZs like us-east-1e that don't support NAT Gateway
-  supported_azs = sort(distinct(data.aws_ec2_instance_type_offerings.available.locations))
-
-  # Determine AZ count based on deployment mode
-  az_count = var.multi_az ? 3 : 1
-
-  # Use provided AZs or auto-select from supported AZs
-  availability_zones = var.availability_zones != null ? var.availability_zones : slice(
-    local.supported_azs,
-    0,
-    min(local.az_count, length(local.supported_azs))
-  )
+  az_count           = var.multi_az ? 3 : 1
+  availability_zones = length(module.automatic_azs) > 0 ? module.automatic_azs[0].names : var.availability_zones
 
   # Account and operator role prefixes (cluster-scoped)
   # ROSA Classic uses cluster-scoped roles - each cluster has its own roles
@@ -242,31 +212,6 @@ locals {
       },
       var.tags
     ) : k => v if v != null && v != ""
-  }
-}
-
-#------------------------------------------------------------------------------
-# Regional Availability Zone Validation
-#
-# Some regions have limited AZs (e.g., us-west-1 has only 2 AZs).
-# ROSA multi-AZ requires 3 AZs. This check prevents deployment failures.
-#------------------------------------------------------------------------------
-
-check "multi_az_region_support" {
-  assert {
-    condition     = !var.multi_az || length(local.supported_azs) >= 3
-    error_message = <<-EOT
-      Multi-AZ deployment requires at least 3 availability zones.
-      
-      Region ${var.aws_region} has only ${length(local.supported_azs)} supported AZ(s): ${join(", ", local.supported_azs)}
-      
-      Options:
-      1. Set multi_az = false for single-AZ deployment
-      2. Use a region with 3+ AZs (e.g., us-east-1, us-west-2, eu-west-1)
-      
-      Regions with limited AZs include:
-      - us-west-1 (2 AZs) - Single-AZ Classic only
-    EOT
   }
 }
 

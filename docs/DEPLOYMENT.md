@@ -32,6 +32,17 @@ code to an existing VPC, inventory interfaces using its default group first:
 adopting the group removes its existing ingress and egress rules and can interrupt
 dependent workloads. This is not an in-place 1.x upgrade procedure.
 
+### Managed VPC zone selection
+
+When `availability_zones` is unset, Terraform records the first one or three
+eligible zones in alphabetical order in state. New zones leave subnet placement
+unchanged. If a selected zone becomes unavailable, planning stops. Changing
+`multi_az` triggers a new selection. BYO-VPC uses the supplied subnets.
+
+For an existing managed VPC, compare the first plan with the current subnet
+order before applying. Set `availability_zones` explicitly in that order if
+the proposed selection differs. Changing zone order can replace subnets.
+
 ## Select an OpenShift version
 
 From the repository root, run `make rosa-versions` with Terraform 1.16.1 and an
