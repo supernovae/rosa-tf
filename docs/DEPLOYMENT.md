@@ -45,7 +45,7 @@ the proposed selection differs. Changing zone order can replace subnets.
 
 ## Select an OpenShift version
 
-From the repository root, run `make rosa-versions` with Terraform 1.16.1 and an
+From the repository root, run `make rosa-versions` with Terraform 1.17.3 and an
 active ROSA login. The [read-only helper](../helpers/rosa-versions) passes the
 session endpoint and an ephemeral access token to RHCS. It runs a plan without
 saving it. Check the printed `ocm_url` before choosing a patch. To inspect

@@ -54,7 +54,7 @@ region**. Live acceptance for the 2.0 release remains in progress.
 | [GovCloud HCP](environments/govcloud-hcp/README.md) | Red Hat-hosted | Private; FIPS; encrypted; zero-egress default | Separate shared account root |
 | [GovCloud Classic](environments/govcloud-classic/README.md) | In your AWS account | Private; FIPS; encrypted; reviewed service egress | Cluster-scoped roles |
 
-The pinned baseline is **Terraform 1.16.1 and RHCS 1.7.14**; other provider versions
+The pinned baseline is **Terraform 1.17.3 and RHCS 1.7.14**; other provider versions
 and locks are documented in the [provider guide](docs/PROVIDER-UPGRADE.md).
 Run `make rosa-versions` with the intended ROSA login to see the latest patches
 by architecture and channel group. The December 21, 2026 commercial stable

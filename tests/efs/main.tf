@@ -1,4 +1,4 @@
-terraform { required_version = ">= 1.16.1, < 2.0.0" }
+terraform { required_version = ">= 1.17.3, < 2.0.0" }
 variable "role_arn" { default = "arn:aws:iam::123456789012:role/efs-csi" }
 locals {
   path = "${path.module}/../../gitops-layers/layers/efs-storage"

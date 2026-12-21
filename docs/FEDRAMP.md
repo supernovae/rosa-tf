@@ -255,18 +255,18 @@ All modules in this framework use **local paths** (no external registry modules)
 
 | Provider | Source | Verified Version | Used For |
 |----------|--------|------------------|----------|
-| aws | `hashicorp/aws` | 6.63.0 | VPC, IAM, Route53, S3, KMS |
+| aws | `hashicorp/aws` | 6.75.0 | VPC, IAM, Route53, S3, KMS |
 | rhcs | `terraform-redhat/rhcs` | 1.7.14 (stable) | ROSA cluster lifecycle via OCM API |
-| kubernetes | `hashicorp/kubernetes` | 3.2.1 | Namespaces, ServiceAccounts, Secrets, ConfigMaps |
-| kubectl | `alekc/kubectl` | 2.4.1 | CRD-based resources (Subscriptions, ArgoCD, LokiStack) |
-| external | `hashicorp/external` | 2.4.1 | OAuth token retrieval (bootstrap only) |
-| null | `hashicorp/null` | 3.3.1 | Validation preconditions |
-| time | `hashicorp/time` | 0.14.1 | Operator readiness waits |
-| random | `hashicorp/random` | 3.9.0 | Password generation, unique suffixes |
-| tls | `hashicorp/tls` | 4.4.0 | VPN certificate generation |
-| local | `hashicorp/local` | 2.9.0 | VPN config file output |
+| kubernetes | `hashicorp/kubernetes` | 3.6.0 | Namespaces, ServiceAccounts, Secrets, ConfigMaps |
+| kubectl | `alekc/kubectl` | 3.0.3 | CRD-based resources (Subscriptions, ArgoCD, LokiStack) |
+| external | `hashicorp/external` | 2.4.2 | OAuth token retrieval (bootstrap only) |
+| null | `hashicorp/null` | 3.3.2 | Validation preconditions |
+| time | `hashicorp/time` | 0.14.2 | Operator readiness waits |
+| random | `hashicorp/random` | 3.9.1 | Password generation, unique suffixes |
+| tls | `hashicorp/tls` | 4.4.2 | VPN certificate generation |
+| local | `hashicorp/local` | 2.9.1 | VPN config file output |
 
-> **Note:** These are the verified stable selections as of September 8, 2026. All four cluster environments share identical lockfiles, including macOS ARM64 and Linux AMD64 checksums. Preserve the lockfiles and use `terraform init -lockfile=readonly`; see [provider upgrade notes](PROVIDER-UPGRADE.md).
+> All four cluster environments use the same provider versions as of December 21, 2026. The lockfiles include checksums for macOS and Linux on AMD64 and ARM64. Use `terraform init -lockfile=readonly` to preserve them. See the [provider upgrade notes](PROVIDER-UPGRADE.md).
 
 ### Step 1: Mirror Providers (Internet-Connected Machine)
 

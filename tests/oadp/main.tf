@@ -1,4 +1,4 @@
-terraform { required_version = ">= 1.16.1, < 2.0.0" }
+terraform { required_version = ">= 1.17.3, < 2.0.0" }
 variable "openshift_version" { default = "4.22.0" }
 variable "enable_layer_oadp" { default = false }
 variable "virtualization_enabled" { default = false }

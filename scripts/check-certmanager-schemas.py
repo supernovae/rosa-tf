@@ -5,7 +5,7 @@
 # ///
 """Validate rendered templates against pinned upstream and Red Hat CRDs.
 
-Run with Terraform 1.16.1 on PATH (or set TERRAFORM_BIN). Requires network access
+Run with Terraform 1.17.3 on PATH (or set TERRAFORM_BIN). Requires network access
 to raw.githubusercontent.com, not cloud credentials or a Kubernetes cluster.
 """
 import json
