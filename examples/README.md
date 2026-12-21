@@ -2,7 +2,7 @@
 
 Examples are seeds/overlays, not ready-to-apply production configurations. Use a
 private cluster base with an explicitly verified regional `openshift_version`.
-The branch pins stable RHCS 1.7.8; repository release approval remains pending;
+The branch pins stable RHCS 1.7.14; repository release approval remains pending;
 see [deployment](../docs/DEPLOYMENT.md). No 1.x migration is supported.
 
 | Example | Scope and prerequisites |

@@ -23,10 +23,24 @@ image type, per-pool repair, AWS tags, tuning/kubelet references and upgrade
 acknowledgments. Check eligibility and create referenced configurations first.
 See [capabilities](RHCS-CAPABILITIES.md) for single-owner native composition.
 
+## HCP rolling upgrades
+
+In either HCP environment, set `management` on an additional machine pool to
+control rolling upgrades. Omit it to leave the settings to RHCS. Use strings
+for counts and percentages. The supported strategy is `Replace`.
+
+```hcl
+management = {
+  type            = "Replace"
+  max_surge       = "25%"
+  max_unavailable = "0"
+}
+```
+
 ## HCP Spot — native stable provider
 
-RHCS `1.7.8` adds numeric `aws_node_pool.max_spot_price` and
-`use_spot_instances`. See the [exact provider schema](https://github.com/terraform-redhat/terraform-provider-rhcs/blob/v1.7.8/docs/resources/hcp_machine_pool.md).
+RHCS `1.7.14` supports numeric `aws_node_pool.max_spot_price` and
+`use_spot_instances`. See the [exact provider schema](https://github.com/terraform-redhat/terraform-provider-rhcs/blob/v1.7.14/docs/resources/hcp_machine_pool.md).
 Use [hcp-spot.tfvars](../examples/hcp-spot.tfvars) only after regional/API support
 confirmation. Omit a price for the provider's on-demand price cap; supplied prices
 must be positive and Spot must be enabled. Capacity choices are creation-only;

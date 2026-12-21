@@ -236,7 +236,7 @@ jobs:
           output-file: grype-results.sarif
 
       - name: Upload Grype results
-        uses: github/codeql-action/upload-sarif@b96794f015dfd88f77b49b1c93e0fa7110f94c63 # v4
+        uses: github/codeql-action/upload-sarif@9b3254085494b55a0f7c4c2b3d2d52cc712ce370 # v4
         if: always()
         with:
           sarif_file: grype-results.sarif
@@ -258,7 +258,7 @@ jobs:
           config_file: .checkov.yml
 
       - name: Upload Checkov results
-        uses: github/codeql-action/upload-sarif@b96794f015dfd88f77b49b1c93e0fa7110f94c63 # v4
+        uses: github/codeql-action/upload-sarif@9b3254085494b55a0f7c4c2b3d2d52cc712ce370 # v4
         if: always()
         with:
           sarif_file: checkov-results.sarif
@@ -288,7 +288,7 @@ jobs:
           fetch-depth: 0
 
       - name: Run TruffleHog
-        uses: trufflesecurity/trufflehog@4b7d1d3a6827691637eff750b6482042e06462d0 # main
+        uses: trufflesecurity/trufflehog@69734591624d2afb8e152fcc8f3c2325ab577dae # main
         with:
           extra_args: --only-verified
 
@@ -301,6 +301,7 @@ jobs:
     strategy:
       matrix:
         environment:
+          - account-hcp
           - commercial-classic
           - commercial-hcp
           - govcloud-classic

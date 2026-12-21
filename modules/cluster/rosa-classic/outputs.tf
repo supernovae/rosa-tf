@@ -161,7 +161,7 @@ output "cluster_summary" {
     private                  = rhcs_cluster_rosa_classic.this.private
     fips                     = rhcs_cluster_rosa_classic.this.fips
     multi_az                 = rhcs_cluster_rosa_classic.this.multi_az
-    worker_count             = var.worker_node_count
+    worker_count             = local.initial_replicas
     etcd_encrypted           = var.etcd_encryption
     cluster_autoscaler       = var.cluster_autoscaler_enabled
     default_pool_autoscaling = var.autoscaling_enabled

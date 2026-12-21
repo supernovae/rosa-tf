@@ -50,6 +50,10 @@ variables {
 run "commercial_bootstrap" {
   command = apply
   assert {
+    condition     = rhcs_cluster_rosa_classic.this.wait_for_urls == null
+    error_message = "Leave the additional URL wait unset unless requested."
+  }
+  assert {
     condition     = rhcs_cluster_rosa_classic.this.admin_credentials.username == "test-admin" && output.admin_password == "TestOnly-Password123!"
     error_message = "Native RHCS bootstrap must receive the configured admin and expose the created password."
   }
@@ -84,6 +88,29 @@ run "trust_bundle_without_forward_proxy" {
     error_message = "A standalone trusted CA bundle must not be silently discarded."
   }
 }
+run "autoscaled_initial_pool" {
+  command   = plan
+  state_key = "autoscaled"
+  variables {
+    autoscaling_enabled = true
+    min_replicas        = 3
+    max_replicas        = 6
+  }
+  assert {
+    condition = (
+      rhcs_cluster_rosa_classic.this.autoscaling_enabled &&
+      rhcs_cluster_rosa_classic.this.min_replicas == 3 &&
+      rhcs_cluster_rosa_classic.this.max_replicas == 6 &&
+      output.cluster_summary.worker_count == null
+    )
+    error_message = "Autoscaled initial pools must use scaling bounds without a fixed worker count."
+  }
+}
+run "reject_bounds_without_autoscaling" {
+  command = plan
+  variables { min_replicas = 3 }
+  expect_failures = [rhcs_cluster_rosa_classic.this]
+}
 run "govcloud_bootstrap" {
   command   = plan
   state_key = "govcloud"
@@ -97,6 +124,11 @@ run "govcloud_bootstrap" {
     aws_region         = "us-gov-west-1"
     availability_zones = ["us-gov-west-1a", "us-gov-west-1b", "us-gov-west-1c"]
     fips               = true
+    cluster_options    = { wait_for_urls = true }
+  }
+  assert {
+    condition     = rhcs_cluster_rosa_classic.this.wait_for_create_complete && rhcs_cluster_rosa_classic.this.wait_for_urls
+    error_message = "Classic URL waiting requires native creation waiting."
   }
   assert {
     condition     = rhcs_cluster_rosa_classic.this.fips && rhcs_cluster_rosa_classic.this.admin_credentials.username == "test-admin" && startswith(rhcs_cluster_rosa_classic.this.sts.role_arn, "arn:aws-us-gov:")

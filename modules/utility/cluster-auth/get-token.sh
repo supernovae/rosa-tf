@@ -51,11 +51,11 @@ for ((attempt=1; attempt<=attempts; attempt++)); do
         curl --config - -sS -i --proto '=https' --connect-timeout 10 --max-time 30 \
         -H 'X-CSRF-Token: 1' "${oauth_url%/}/oauth/authorize?response_type=token&client_id=openshift-challenging-client" 2>/dev/null) || response=""
     token=$(printf '%s\n' "$response" | sed -nE 's/^[Ll][Oo][Cc][Aa][Tt][Ii][Oo][Nn]:.*[#&?]access_token=([^&[:space:]]+).*/\1/p' | head -1)
-    if [[ -n "$token" ]] && printf '%s\n' "$response" | grep -Eq '^HTTP/[0-9.]+ 302'; then
+    if [[ -n "$token" ]] && grep -Eq '^HTTP/[0-9.]+ 302' <<< "$response"; then
         result "$token" true ""
         exit 0
     fi
-    if printf '%s\n' "$response" | grep -Eq '^HTTP/[0-9.]+ (401|403)'; then
+    if grep -Eq '^HTTP/[0-9.]+ (401|403)' <<< "$response"; then
         result "" false "Bootstrap credentials rejected"
         exit 0
     fi
