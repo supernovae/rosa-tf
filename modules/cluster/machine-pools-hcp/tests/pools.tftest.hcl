@@ -17,12 +17,23 @@ run "isolated_spot_imdsv2" {
     error_message = "Spot must be explicitly targeted/tolerated and autoscaling must not set replicas."
   }
 }
-run "on_demand_default" {
+run "on_demand_pools" {
   command = plan
-  variables { machine_pools = [{ name = "system", instance_type = "m6i.xlarge" }] }
+  variables {
+    machine_pools = [
+      { name = "system", instance_type = "m6i.xlarge" },
+      { name = "monitoring", instance_type = "c7g.2xlarge", spot = { enabled = false } }
+    ]
+  }
   assert {
-    condition     = !rhcs_hcp_machine_pool.pool["system"].aws_node_pool.use_spot_instances && rhcs_hcp_machine_pool.pool["system"].aws_node_pool.max_spot_price == null
-    error_message = "Ordinary worker pools remain on demand."
+    condition = alltrue([
+      for pool in rhcs_hcp_machine_pool.pool :
+      pool.aws_node_pool.use_spot_instances == null &&
+      pool.aws_node_pool.max_spot_price == null &&
+      pool.labels["rosa-tf.io/capacity-type"] == "on-demand" &&
+      pool.taints == null
+    ])
+    error_message = "Both default and explicitly disabled Spot must omit the RHCS Spot fields and keep on-demand scheduling."
   }
 }
 run "native_reservation_and_tuning" {

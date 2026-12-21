@@ -35,12 +35,13 @@ resource "rhcs_hcp_machine_pool" "pool" {
   # When autoscaling is enabled, replicas must be null
   replicas = try(each.value.autoscaling.enabled, false) ? null : each.value.replicas
 
+  # RHCS 1.7.14 rewrites use_spot_instances = false to null during planning.
   aws_node_pool = {
     capacity_reservation_id         = each.value.capacity_reservation_id
     capacity_reservation_preference = each.value.capacity_reservation_preference
     image_type                      = each.value.image_type
     instance_type                   = each.value.instance_type
-    use_spot_instances              = each.value.spot.enabled
+    use_spot_instances              = each.value.spot.enabled ? true : null
     max_spot_price                  = each.value.spot.enabled ? each.value.spot.max_price : null
     ec2_metadata_http_tokens        = "required"
     disk_size                       = each.value.disk_size
