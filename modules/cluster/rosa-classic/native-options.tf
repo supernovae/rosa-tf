@@ -8,6 +8,7 @@ variable "cluster_options" {
     destroy_timeout                     = optional(number)
     domain_prefix                       = optional(string)
     max_cluster_wait_timeout_in_minutes = optional(number)
+    wait_for_urls                       = optional(bool)
     private_hosted_zone = optional(object({
       id       = string
       role_arn = string

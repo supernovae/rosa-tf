@@ -75,6 +75,12 @@ variable "machine_pools" {
     auto_repair                     = optional(bool)
     aws_tags                        = optional(map(string), {})
 
+    management = optional(object({
+      type            = optional(string)
+      max_surge       = optional(string)
+      max_unavailable = optional(string)
+    }))
+
     spot = optional(object({
       enabled   = optional(bool, false)
       max_price = optional(number)

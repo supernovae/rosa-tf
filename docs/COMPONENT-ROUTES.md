@@ -1,11 +1,11 @@
 # Native ROSA component routes
 
-The 2.0 development branch pins RHCS `1.7.8` and uses its native
+The 2.0 development branch pins RHCS `1.7.14` and uses its native
 default-ingress resources. Classic accepts `console`, `downloads`, `oauth`;
 HCP accepts **console and downloads only**. These are platform component routes,
 not the cert-manager layer's separate scoped application IngressController.
-See the exact [HCP](https://github.com/terraform-redhat/terraform-provider-rhcs/blob/v1.7.8/docs/resources/hcp_default_ingress.md)
-and [Classic](https://github.com/terraform-redhat/terraform-provider-rhcs/blob/v1.7.8/docs/resources/default_ingress.md) schemas.
+See the exact [HCP](https://github.com/terraform-redhat/terraform-provider-rhcs/blob/v1.7.14/docs/resources/hcp_default_ingress.md)
+and [Classic](https://github.com/terraform-redhat/terraform-provider-rhcs/blob/v1.7.14/docs/resources/default_ingress.md) schemas.
 
 Use [component-routes.tfvars](../examples/component-routes.tfvars) in Phase 2
 after the cluster and selected platform layers are ready. The map contains

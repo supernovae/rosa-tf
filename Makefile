@@ -52,7 +52,7 @@ test: lint security validate-all
 	python3 -m unittest discover -s tests/release -p 'test_*.py'
 
 validate-all:
-	@set -e; for target in commercial-classic commercial-hcp govcloud-classic govcloud-hcp; do \
+	@set -e; for target in account-hcp commercial-classic commercial-hcp govcloud-classic govcloud-hcp; do \
 		terraform -chdir=environments/$$target init -backend=false -lockfile=readonly; \
 		terraform -chdir=environments/$$target validate; \
 	done

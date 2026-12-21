@@ -1,6 +1,6 @@
 {
-  "rhcs_version": "1.7.8",
-  "source": "https://github.com/terraform-redhat/terraform-provider-rhcs/tree/v1.7.8",
+  "rhcs_version": "1.7.14",
+  "source": "https://github.com/terraform-redhat/terraform-provider-rhcs/tree/v1.7.14",
   "data_sources": {
     "rhcs_cloud_providers": {
       "disposition": "compose: native read-only discovery; use directly when needed without duplicating provider lookups",
@@ -119,6 +119,7 @@
       "disposition": "compose: native read-only discovery; use directly when needed without duplicating provider lookups",
       "input_fields": {
         "order": "string",
+        "product": "string",
         "search": "string"
       }
     }
@@ -222,6 +223,16 @@
         "skip_nodes_with_local_storage": "bool"
       }
     },
+    "rhcs_cluster_notification_contacts": {
+      "disposition": "compose: a single owner manages the full set of subscription contacts",
+      "writable_fields": {
+        "cluster_id": "string",
+        "contacts": [
+          "set",
+          "string"
+        ]
+      }
+    },
     "rhcs_cluster_rosa_classic": {
       "disposition": "implemented: modules/cluster/rosa-classic",
       "writable_fields": {
@@ -311,6 +322,7 @@
         "upgrade_acknowledgements_for": "string",
         "version": "string",
         "wait_for_create_complete": "bool",
+        "wait_for_urls": "bool",
         "worker_disk_size": "number"
       }
     },
@@ -485,6 +497,31 @@
         "cluster_arch": "string"
       }
     },
+    "rhcs_external_auth_provider": {
+      "disposition": "compose: configure one provider on a ready external-auth HCP cluster in a separately secured state",
+      "writable_fields": {
+        "claim_mapping_groups_claim": "string",
+        "claim_mapping_username_claim": "string",
+        "claim_validation_rule": [
+          "list",
+          "string"
+        ],
+        "cluster": "string",
+        "console_client_id": "string",
+        "console_client_secret": "string",
+        "console_extra_scopes": [
+          "set",
+          "string"
+        ],
+        "issuer_audiences": [
+          "set",
+          "string"
+        ],
+        "issuer_ca": "string",
+        "issuer_url": "string",
+        "name": "string"
+      }
+    },
     "rhcs_group_membership": {
       "disposition": "compose: explicit group membership lifecycle separate from bootstrap",
       "writable_fields": {
@@ -494,7 +531,7 @@
       }
     },
     "rhcs_hcp_cluster_autoscaler": {
-      "disposition": "unavailable: provider 1.7.8 documents this endpoint as unavailable; use per-pool autoscaling or AutoNode",
+      "disposition": "unavailable: provider 1.7.14 documents this endpoint as unavailable; use per-pool autoscaling or AutoNode",
       "writable_fields": {
         "cluster": "string",
         "max_node_provision_time": "string",
@@ -554,6 +591,10 @@
           "map",
           "string"
         ],
+        "management": "single",
+        "management.max_surge": "string",
+        "management.max_unavailable": "string",
+        "management.type": "string",
         "name": "string",
         "replicas": "number",
         "subnet_id": "string",
@@ -732,7 +773,7 @@
       }
     },
     "rhcs_rosa_ocm_role_link": {
-      "disposition": "implemented: modules/account/rosa-hcp-account",
+      "disposition": "implemented: environments/account-hcp",
       "writable_fields": {
         "role_arn": "string"
       }
@@ -761,5 +802,16 @@
         "spec": "string"
       }
     }
+  },
+  "provider_input_fields": {
+    "allow_tls12": "bool",
+    "client_id": "string",
+    "client_secret": "string",
+    "insecure": "bool",
+    "refresh_token": "string",
+    "token": "string",
+    "token_url": "string",
+    "trusted_cas": "string",
+    "url": "string"
   }
 }
