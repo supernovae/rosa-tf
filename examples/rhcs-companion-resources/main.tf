@@ -1,7 +1,7 @@
 # Add these native resources alongside a cluster module, or manage them in a
 # separately secured state with its cluster_id as input. They do not create a cluster.
 terraform {
-  required_version = ">= 1.16.1, < 2.0.0"
+  required_version = ">= 1.17.3, < 2.0.0"
   required_providers {
     rhcs = { source = "terraform-redhat/rhcs", version = "= 1.7.14" }
   }

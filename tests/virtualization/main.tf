@@ -1,4 +1,4 @@
-terraform { required_version = ">= 1.16.1, < 2.0.0" }
+terraform { required_version = ">= 1.17.3, < 2.0.0" }
 variable "ocp_minor" { default = 22 }
 variable "node_selector" { default = { "node-role.kubernetes.io/virtualization" = "" } }
 variable "tolerations" {

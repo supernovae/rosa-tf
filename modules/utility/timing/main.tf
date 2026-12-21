@@ -14,15 +14,15 @@
 #------------------------------------------------------------------------------
 
 terraform {
-  required_version = ">= 1.16.1, < 2.0.0"
+  required_version = ">= 1.17.3, < 2.0.0"
   required_providers {
     time = {
       source  = "hashicorp/time"
-      version = ">= 0.14.1, < 1.0.0"
+      version = ">= 0.14.2, < 1.0.0"
     }
     null = {
       source  = "hashicorp/null"
-      version = ">= 3.3.1, < 4.0.0"
+      version = ">= 3.3.2, < 4.0.0"
     }
   }
 }

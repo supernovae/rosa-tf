@@ -1,20 +1,20 @@
 # 2.0 provider baseline
 
-RHCS baseline reviewed 2026-12-21.
+Terraform and provider versions checked against stable releases on 2026-12-21.
 
 | Component | Selected version |
 | --- | --- |
-| Terraform | 1.16.1 |
+| Terraform | 1.17.3 |
 | terraform-redhat/rhcs | **1.7.14**, exact stable pin |
-| hashicorp/aws | 6.63.0 |
-| hashicorp/kubernetes | 3.2.1 |
-| alekc/kubectl | 2.4.1 |
-| hashicorp/random | 3.9.0 |
-| hashicorp/time | 0.14.1 |
-| hashicorp/tls | 4.4.0 |
-| hashicorp/external | 2.4.1 |
-| hashicorp/local | 2.9.0 |
-| hashicorp/null | 3.3.1 where still required |
+| hashicorp/aws | 6.75.0 |
+| hashicorp/kubernetes | 3.6.0 |
+| alekc/kubectl | 3.0.3 |
+| hashicorp/random | 3.9.1 |
+| hashicorp/time | 0.14.2 |
+| hashicorp/tls | 4.4.2 |
+| hashicorp/external | 2.4.2 |
+| hashicorp/local | 2.9.1 |
+| hashicorp/null | 3.3.2 where still required |
 
 [RHCS 1.7.14](https://github.com/terraform-redhat/terraform-provider-rhcs/releases/tag/v1.7.14)
 was published on 2026-11-23. The locks include Linux and macOS packages for
@@ -22,7 +22,11 @@ AMD64 and ARM64. Repository release approval remains pending.
 
 ## Review before applying
 
-- The provider defaults to TLS 1.3. These roots leave `allow_tls12` unset.
+- [kubectl 3.x](https://github.com/alekc/terraform-provider-kubectl/releases/tag/v3.0.0)
+  automatically migrates existing `alekc/kubectl` 2.x state on the first plan.
+  Review any changes to `kubectl_manifest` resources in a fresh plan before
+  applying, especially for manifests that share fields with operators.
+- RHCS defaults to TLS 1.3. These roots leave `allow_tls12` unset.
   Check connectivity through any corporate proxy before deployment.
 - RHCS marks proxy credentials, trust bundles and several identity fields
   sensitive. Keep downstream outputs that include them sensitive. Review

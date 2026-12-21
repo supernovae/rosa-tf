@@ -1,5 +1,5 @@
 terraform {
-  required_version = ">= 1.16.1, < 2.0.0"
+  required_version = ">= 1.17.3, < 2.0.0"
 }
 locals {
   path    = "${path.module}/../../gitops-layers/layers/netapp-storage"

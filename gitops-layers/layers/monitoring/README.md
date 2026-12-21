@@ -29,4 +29,4 @@ the guide's fresh-log, scrape, dashboard and delivered-alert acceptance tests to
 
 Static checks: `terraform -chdir=tests/monitoring test` and
 `uv run scripts/check-monitoring-schemas.py` from the repository root (Terraform
-1.16.1 on PATH). These do not replace catalog, admission or live-cluster tests.
+1.17.3 on PATH). These do not replace catalog, admission or live-cluster tests.

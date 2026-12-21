@@ -1,10 +1,10 @@
 terraform {
-  required_version = ">= 1.16.1, < 2.0.0"
+  required_version = ">= 1.17.3, < 2.0.0"
 
   required_providers {
     time = {
       source  = "hashicorp/time"
-      version = ">= 0.14.1, < 1.0.0"
+      version = ">= 0.14.2, < 1.0.0"
     }
     rhcs = {
       source  = "terraform-redhat/rhcs"
@@ -12,7 +12,7 @@ terraform {
     }
     random = {
       source  = "hashicorp/random"
-      version = ">= 3.9.0, < 4.0.0"
+      version = ">= 3.9.1, < 4.0.0"
     }
   }
 }

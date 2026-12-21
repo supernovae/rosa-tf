@@ -1,14 +1,14 @@
 terraform {
-  required_version = ">= 1.16.1, < 2.0.0"
+  required_version = ">= 1.17.3, < 2.0.0"
 
   required_providers {
     external = {
       source  = "hashicorp/external"
-      version = ">= 2.4.1, < 3.0.0"
+      version = ">= 2.4.2, < 3.0.0"
     }
     aws = {
       source  = "hashicorp/aws"
-      version = ">= 6.63.0, < 7.0.0"
+      version = ">= 6.75.0, < 7.0.0"
     }
     rhcs = {
       source  = "terraform-redhat/rhcs"
@@ -16,7 +16,7 @@ terraform {
     }
     time = {
       source  = "hashicorp/time"
-      version = ">= 0.14.1, < 1.0.0"
+      version = ">= 0.14.2, < 1.0.0"
     }
   }
 }
