@@ -495,6 +495,15 @@ module "additional_security_groups" {
 # Deploys the ROSA Classic cluster - public or private, with configurable security
 #------------------------------------------------------------------------------
 
+# Check the pins at plan time, independently of IAM and network creation.
+module "rosa_versions" {
+  source            = "../../modules/cluster/rosa-versions"
+  hosted_cp         = false
+  channel_group     = var.channel_group
+  channel           = var.cluster_options.channel
+  openshift_version = var.openshift_version
+}
+
 module "rosa_cluster" {
   cluster_options           = var.cluster_options
   cluster_delete_protection = var.cluster_delete_protection

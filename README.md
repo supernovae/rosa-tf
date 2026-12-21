@@ -56,9 +56,13 @@ region**. Live acceptance for the 2.0 release remains in progress.
 
 The pinned baseline is **Terraform 1.16.1 and RHCS 1.7.14**; other provider versions
 and locks are documented in the [provider guide](docs/PROVIDER-UPGRADE.md).
-Select an explicit OpenShift patch offered for your account, region, architecture,
-and chosen layers. Seeds intentionally do not guess a universally supported
-patch version.
+Run `make rosa-versions` with the intended ROSA login to see the latest patches
+by architecture and channel group. The December 21, 2026 commercial stable
+catalog listed **4.22.25 for Classic** and **5.0.4 for HCP**, with 4.22.25 the
+default for both. Select an explicit patch using the
+[version selection guide](docs/DEPLOYMENT.md#select-an-openshift-version).
+GovCloud uses its own catalog and requires a separate
+[cryptographic module review](docs/FEDRAMP.md#govcloud-version-selection).
 
 Important capability boundaries:
 

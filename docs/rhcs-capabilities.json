@@ -116,7 +116,7 @@
       "input_fields": {}
     },
     "rhcs_versions": {
-      "disposition": "compose: native read-only discovery; use directly when needed without duplicating provider lookups",
+      "disposition": "modules/cluster/rosa-versions uses native Classic and HCP catalogs for deployment pins and read-only discovery",
       "input_fields": {
         "order": "string",
         "product": "string",

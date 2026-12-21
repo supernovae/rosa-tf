@@ -14,17 +14,11 @@ service availability for the account, region and release. See the
 [stable provider schema](https://github.com/terraform-redhat/terraform-provider-rhcs/blob/v1.7.14/docs/resources/cluster_rosa_hcp.md)
 and [Red Hat installation procedure](https://docs.redhat.com/en/documentation/red_hat_openshift_service_on_aws/4/html/install_clusters/rosa-hcp-egress-zero-install).
 
-Confirm the available 4.18 patch **against the GovCloud OCM session**, not the
-commercial release catalog. The AWS region flag alone does not switch OCM:
+Authenticate to GovCloud OCM and run `make rosa-versions` from the repository
+root. Confirm `ocm_url` is `https://api.openshiftusgov.com`. Select an HCP patch
+from the intended channel group after [reviewing module validation](FEDRAMP.md#govcloud-version-selection).
+Match mirrored content to the selected minor. The 4.18 commands below are examples.
 
-```bash
-# After authenticating to https://api.openshiftusgov.com:
-rosa list versions --channel-group eus -o json
-rosa list versions --hosted-cp --channel-group eus -o json
-```
-
-Choose the highest enabled 4.18 patch separately for Classic and HCP in the
-intended channel. A public OpenShift release does not prove GovCloud availability.
 Existing clusters must explicitly keep `zero_egress = false` until their
 migration/replacement and network changes are approved. See the
 [FedRAMP rationale and evidence checklist](FEDRAMP.md#govcloud-hcp-zero-egress-default).

@@ -213,7 +213,6 @@ locals {
   operator_role_prefix = coalesce(var.operator_role_prefix, var.cluster_name)
 
   # OpenShift version - use provided value directly
-  # To find available versions, run: rosa list versions --channel-group=eus
   openshift_version = var.openshift_version
 
   # Calculate subnet CIDRs based on AZ count
@@ -508,6 +507,15 @@ module "additional_security_groups" {
 # Deploys the ROSA Classic cluster with PrivateLink, FIPS, and STS
 # This is intentionally created LAST after all infrastructure is ready
 #------------------------------------------------------------------------------
+
+# Check the pins at plan time, independently of IAM and network creation.
+module "rosa_versions" {
+  source            = "../../modules/cluster/rosa-versions"
+  hosted_cp         = false
+  channel_group     = var.channel_group
+  channel           = var.cluster_options.channel
+  openshift_version = var.openshift_version
+}
 
 module "rosa_cluster" {
   cluster_options           = var.cluster_options

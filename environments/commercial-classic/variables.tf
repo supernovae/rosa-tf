@@ -144,12 +144,8 @@ variable "private_cluster" {
 
 variable "openshift_version" {
   type        = string
-  description = "Explicit install version verified for the selected region and architecture. No default patch is assumed; see docs/DEPLOYMENT.md."
-
-  validation {
-    condition     = can(regex("^4\\.[0-9]+\\.[0-9]+$", var.openshift_version))
-    error_message = "OpenShift version must be in x.y.z format (e.g., 4.20.14)."
-  }
+  nullable    = false
+  description = "Explicit patch from the target RHCS catalog. Verify region and layer support before deployment. See docs/DEPLOYMENT.md."
 }
 
 variable "channel_group" {

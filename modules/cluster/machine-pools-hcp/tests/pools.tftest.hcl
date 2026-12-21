@@ -81,3 +81,12 @@ run "reject_bad_scaling" {
   variables { machine_pools = [{ name = "batch", instance_type = "m6i.xlarge", autoscaling = { enabled = true, min = 3, max = 1 } }] }
   expect_failures = [rhcs_hcp_machine_pool.pool]
 }
+
+run "hcp_pool_new_major" {
+  command = plan
+  variables { openshift_version = "5.0.4" }
+  assert {
+    condition     = rhcs_hcp_machine_pool.pool["batch"].version == "5.0.4"
+    error_message = "Pass the HCP catalog version through to RHCS."
+  }
+}

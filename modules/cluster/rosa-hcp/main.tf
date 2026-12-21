@@ -23,6 +23,7 @@
 #------------------------------------------------------------------------------
 
 locals {
+  version_parts    = split(".", var.openshift_version)
   initial_replicas = coalesce(var.cluster_options.autoscaling_enabled, false) ? null : var.replicas
 }
 
@@ -146,7 +147,10 @@ resource "rhcs_cluster_rosa_hcp" "this" {
       error_message = "Initial pool min_replicas and max_replicas require autoscaling_enabled."
     }
     precondition {
-      condition     = var.autonode_role_arn == null ? true : tonumber(split(".", var.openshift_version)[1]) >= 22
+      condition = var.autonode_role_arn == null || try(
+        tonumber(local.version_parts[0]) > 4 || (tonumber(local.version_parts[0]) == 4 && tonumber(local.version_parts[1]) >= 22),
+        false
+      )
       error_message = "The documented Red Hat build of Karpenter path requires OpenShift 4.22 or later."
     }
     precondition {

@@ -19,13 +19,6 @@ Use an approved remote state backend with encryption, locking, restricted access
 and recovery/versioning. Local state, saved plans and bootstrap passwords are
 sensitive even when Terraform marks their outputs sensitive.
 
-Select a current OpenShift patch from the target account/region and architecture
-using the ROSA/OCM version catalog. Record it explicitly as `openshift_version`
-in your private base. Confirm the intersection of cluster and selected layer
-support: current OADP does not accept 4.18; Virtualization/AI need their own
-platform and hardware checks. No single hardcoded patch is promised across all
-four roots. Do not bypass a layer support gate to make a seed apply.
-
 Provision HCP account IAM roles through `environments/account-hcp` first. For
 BYO-VPC, verify subnet/AZ mapping, DNS, private connectivity, approved egress,
 endpoint policies and available IP space. GovCloud HCP defaults to zero-egress;
@@ -38,6 +31,42 @@ this module and must be reviewed by their owner. If independently adapting this
 code to an existing VPC, inventory interfaces using its default group first:
 adopting the group removes its existing ingress and egress rules and can interrupt
 dependent workloads. This is not an in-place 1.x upgrade procedure.
+
+## Select an OpenShift version
+
+From the repository root, run `make rosa-versions` with Terraform 1.16.1 and an
+active ROSA login. The [read-only helper](../helpers/rosa-versions) passes the
+session endpoint and an ephemeral access token to RHCS. It runs a plan without
+saving it. Check the printed `ocm_url` before choosing a patch. To inspect
+the full stable lists and service defaults, use `rosa list versions` and
+`rosa list versions --hosted-cp`. Add `--channel-group eus` for EUS.
+
+| Target | Latest stable observed on December 21, 2026 | Selection guidance |
+| --- | --- | --- |
+| Commercial Classic | 4.22.25 | Also the service default |
+| Commercial HCP | 5.0.4 | 4.22.25 remains the service default and the latest 4.x patch |
+| GovCloud Classic | Requires GovCloud lookup | Review `classic_eus` and `classic_stable` |
+| GovCloud HCP | Requires GovCloud lookup | Review `hcp_eus` and `hcp_stable` |
+
+For GovCloud, authenticate to `https://api.openshiftusgov.com` before running
+the helper. Changing AWS regions leaves the OCM session unchanged. See
+[GovCloud version selection](FEDRAMP.md#govcloud-version-selection) for the
+distinction between version availability, FIPS mode and module validation.
+
+Set `openshift_version` in the private cluster base. The four roots query
+[`rhcs_versions`](../modules/cluster/rosa-versions) with their configured RHCS
+identity during planning. Classic uses the default collection and HCP uses
+`product = "hcp"`. The selected channel group defaults to stable in commercial
+and EUS in GovCloud. An explicit `cluster_options.channel` takes precedence.
+An unlisted cluster or explicit HCP pool pin fails the plan. New releases do
+not change your pin. Review an existing pin that disappears from the catalog
+against the observed cluster and its supported upgrade paths before editing it.
+
+The catalog includes historical releases. Verify lifecycle, region, account
+eligibility and selected layers separately. The [GitOps channel map](../gitops-layers/layers/gitops/channels.yaml)
+currently ends at 4.22, so keep `install_gitops = false` for HCP 5.0.
+[OADP](OADP.md) excludes 4.18. For existing clusters check
+`rosa list upgrades --cluster <name>` before planning a version change.
 
 ## Phase 1: infrastructure
 

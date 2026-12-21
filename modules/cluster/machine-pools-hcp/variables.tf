@@ -13,15 +13,8 @@ variable "cluster_id" {
 
 variable "openshift_version" {
   type        = string
-  description = <<-EOT
-    OpenShift version for machine pools.
-    Must be within n-2 of the control plane version.
-  EOT
-
-  validation {
-    condition     = can(regex("^4\\.[0-9]+\\.[0-9]+$", var.openshift_version)) || var.openshift_version == ""
-    error_message = "OpenShift version must be in format X.Y.Z (e.g., 4.16.0)."
-  }
+  nullable    = false
+  description = "Explicit OpenShift patch from the RHCS HCP catalog, without the openshift-v prefix."
 }
 
 variable "subnet_id" {

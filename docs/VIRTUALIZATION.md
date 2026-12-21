@@ -11,7 +11,7 @@ Use the `stable` channel in the **target cluster's** Red Hat catalog. It selects
 the compatible OpenShift Virtualization stream; the globally newest release is
 not necessarily installable on an older ROSA cluster. Current upstream product
 documentation covers 4.22. This change does not upgrade OpenShift or pin a 4.22
-CSV onto the repository's 4.18 GovCloud clusters. Verify regional ROSA versions,
+CSV onto a GovCloud cluster running 4.18. Verify regional ROSA versions,
 catalog channel head, support lifecycle/EUS entitlement and upgrade path.
 
 Automatic InstallPlan approval remains the Red Hat recommendation/default.
