@@ -47,9 +47,16 @@ variable "component_routes_ready" {
 
 variable "cluster_delete_protection" {
   type        = bool
-  description = "OCM deletion protection; disable only in a separately reviewed decommission apply."
-  default     = true
+  description = "OCM cluster deletion protection (defaults to true). Apply false separately before destroy."
+  default     = null
 }
+
+variable "delete_protection" {
+  type        = bool
+  description = "RHCS alias for cluster_delete_protection. Use one name or set both to the same value."
+  default     = null
+}
+
 resource "terraform_data" "deployment_safety" {
   lifecycle {
 

@@ -34,9 +34,56 @@ variables {
 run "commercial_bootstrap" {
   command = apply
   assert {
+    condition     = rhcs_cluster_rosa_hcp.this.delete_protection && output.cluster_delete_protection
+    error_message = "New clusters must have deletion protection by default."
+  }
+  assert {
     condition     = rhcs_cluster_rosa_hcp.this.admin_credentials.username == "test-admin" && output.admin_password == "TestOnly-Password123!"
     error_message = "Native RHCS bootstrap must receive the configured admin and expose the created password."
   }
+}
+run "disable_cluster_protection" {
+  command = apply
+  variables { cluster_delete_protection = false }
+  assert {
+    condition     = !rhcs_cluster_rosa_hcp.this.delete_protection && !output.cluster_delete_protection && output.cluster_id == run.commercial_bootstrap.cluster_id
+    error_message = "A separate apply must disable protection on the existing cluster."
+  }
+}
+run "restore_default_protection" {
+  command = apply
+  variables { cluster_delete_protection = null }
+  assert {
+    condition     = rhcs_cluster_rosa_hcp.this.delete_protection && output.cluster_delete_protection && output.cluster_id == run.commercial_bootstrap.cluster_id
+    error_message = "Removing the override or setting it to null must re-enable protection."
+  }
+}
+run "disable_using_rhcs_name" {
+  command = plan
+  variables { delete_protection = false }
+  assert {
+    condition     = !rhcs_cluster_rosa_hcp.this.delete_protection && !output.cluster_delete_protection
+    error_message = "The RHCS spelling must honor an explicit false."
+  }
+}
+run "matching_protection_settings" {
+  command = plan
+  variables {
+    cluster_delete_protection = false
+    delete_protection         = false
+  }
+  assert {
+    condition     = !output.cluster_delete_protection
+    error_message = "Matching explicit values must be accepted."
+  }
+}
+run "reject_conflicting_protection" {
+  command = plan
+  variables {
+    cluster_delete_protection = true
+    delete_protection         = false
+  }
+  expect_failures = [var.delete_protection]
 }
 run "creation_only_credentials" {
   command = plan
@@ -130,6 +177,10 @@ run "govcloud_bootstrap" {
     installer_role_arn = "arn:aws-us-gov:iam::123456789012:role/test-Installer"
     support_role_arn   = "arn:aws-us-gov:iam::123456789012:role/test-Support"
     worker_role_arn    = "arn:aws-us-gov:iam::123456789012:role/test-Worker"
+  }
+  assert {
+    condition     = output.cluster_delete_protection
+    error_message = "GovCloud clusters must default to protected."
   }
   assert {
     condition     = rhcs_cluster_rosa_hcp.this.fips && rhcs_cluster_rosa_hcp.this.properties["zero_egress"] == "true" && rhcs_cluster_rosa_hcp.this.admin_credentials.username == "test-admin" && startswith(rhcs_cluster_rosa_hcp.this.sts.role_arn, "arn:aws-us-gov:")

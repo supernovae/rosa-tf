@@ -35,7 +35,7 @@ resource "rhcs_cluster_rosa_classic" "this" {
   channel                             = var.cluster_options.channel
   tags                                = var.tags
 
-  delete_protection = var.cluster_delete_protection
+  delete_protection = coalesce(var.cluster_delete_protection, var.delete_protection, true)
   # Native RHCS bootstrap creates the htpasswd user and grants admin access.
   admin_credentials = var.create_admin_user ? {
     username = var.admin_username

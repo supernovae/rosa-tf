@@ -20,6 +20,7 @@
 !modules/cluster/machine-pools/.terraform.lock.hcl
 !modules/cluster/autonode-pool/.terraform.lock.hcl
 !examples/rhcs-companion-resources/.terraform.lock.hcl
+*.tfplan
 *.tfstate
 *.tfstate.*
 *.tfstate.backup
@@ -36,6 +37,7 @@ terraform.rc
 *.auto.tfvars
 *.auto.tfvars.json
 terraform.tfvars
+private.tfvars
 !terraform.tfvars.example
 
 # Personal test tfvars (use byron-*.tfvars for local experimentation)

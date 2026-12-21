@@ -36,12 +36,60 @@ a shortcut for dropping state or abandoning resources.
    recovery copies, credentials, keys and workload definitions independently.
 2. Stop workload writes, verify recoverability and review retained resources.
 3. Remove cluster-facing layers while the API and authorized access still exist.
-4. Disable `cluster_delete_protection` in a separate reviewed apply only when
-   cluster deletion is intended. Do not bypass storage destruction safeguards.
-5. Delete the cluster through its supported lifecycle and wait for confirmed
-   completion. RHCS 1.7.14 includes a fix to keep deletion failures in state;
-   do not hide provider errors or continue deleting IAM while uninstall is active.
+4. Disable cluster protection in a separate reviewed apply as shown below.
+5. Review the destroy plan, apply it and wait for confirmed deletion. Keep IAM
+   in place while uninstall runs. RHCS 1.7.14 retains failed deletions in state.
 6. Inspect residual resources and recovery/account dependencies before cleanup.
+
+### Disable protection before destroy
+
+All four cluster environments default to `cluster_delete_protection = true`.
+The RHCS name `delete_protection` works too. Use the same name across your
+base, overlays and command line. If both are set, they must agree. An omitted
+or null setting leaves the other in effect. With neither set, protection is on.
+
+**Check existing private tfvars before upgrading.** A previously undeclared
+`delete_protection = false` now takes effect. Remove it for normal deployments.
+
+[RHCS requires a separate apply](https://github.com/terraform-redhat/terraform-provider-rhcs/blob/v1.7.14/provider/clusterrosa/common/delete_protection.go)
+to update OCM. Passing false only to `terraform destroy` skips that update.
+OCM protects the cluster itself. Other resources can still be removed before
+a protected deletion fails.
+
+After removing the cluster-facing layers, use the same workspace, private
+base and any remaining infrastructure overlays. Keep saved plans private.
+The following example uses the seed's `cluster_delete_protection` spelling.
+If your base uses `delete_protection`, use that name in both commands.
+
+```sh
+terraform output -raw cluster_id
+terraform plan -var-file=private.tfvars -var='cluster_delete_protection=false' -out=unprotect.tfplan
+terraform show unprotect.tfplan
+```
+
+Confirm the ID and an in-place `delete_protection` change from true to false.
+Stop for replacements, unrelated changes or provider read warnings. If already
+disabled, verify the refreshed plan before proceeding.
+
+```sh
+terraform apply unprotect.tfplan
+terraform output cluster_delete_protection
+```
+
+Require `false` and a clean provider read. The output reflects saved state.
+RHCS can report false with a warning when it cannot read protection. Resolve
+any such warning first. If you cancel decommissioning, remove the override
+and apply with protection enabled again.
+
+```sh
+terraform plan -destroy -var-file=private.tfvars -var='cluster_delete_protection=false' -out=destroy.tfplan
+terraform show destroy.tfplan
+```
+
+Only after reviewing every deletion, run `terraform apply destroy.tfplan`.
+Keep storage destruction safeguards in place. If a previous destroy partially
+completed, reconcile state and the actual resources first. A normal apply can
+recreate resources removed by the earlier attempt.
 
 `scripts/vpc-cleanup.sh VPC_ID` is **read-only inventory**. Unattached does not
 mean unowned or safe to delete. There is no VPC-wide orphan-deletion fallback,

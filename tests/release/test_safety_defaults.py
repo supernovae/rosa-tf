@@ -15,9 +15,23 @@ class SafetyDefaults(unittest.TestCase):
             for name, block in blocks.items():
                 if name.startswith("enable_layer_") or name == "install_gitops":
                     self.assertRegex(block, r'default\s*=\s*false', (target, name))
-            for name in ("cluster_delete_protection", "efs_encrypted", "certmanager_enable_dnssec", "create_oidc_config"):
+            for name in ("efs_encrypted", "certmanager_enable_dnssec", "create_oidc_config"):
                 if name in blocks:
                     self.assertRegex(blocks[name], r'default\s*=\s*true', (target, name))
+
+    def test_cluster_protection_wiring(self):
+        # The modules default to protected. Preserve omission so either input can set false.
+        for target in TARGETS:
+            root = ROOT / "environments" / target
+            settings = (root / "deployment-safety.tf").read_text()
+            cluster = re.search(r'^module "rosa_cluster" \{([\s\S]*?)^\}', (root / "main.tf").read_text(), re.M)
+            self.assertIsNotNone(cluster, target)
+            for name in ("cluster_delete_protection", "delete_protection"):
+                self.assertRegex(settings, rf'(?m)^variable "{name}" \{{[^}}]*default\s*=\s*null\b', target)
+                self.assertRegex(cluster[1], rf'(?m)^\s*{name}\s*=\s*var\.{name}$', target)
+            self.assertRegex((root / "outputs.tf").read_text(),
+                             r'output "cluster_delete_protection" \{[^}]*value\s*=\s*module\.rosa_cluster\.cluster_delete_protection\b',
+                             target)
 
     def test_seed_posture(self):
         for target in TARGETS:

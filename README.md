@@ -228,7 +228,12 @@ documentation links, vulnerability scanning, and secret detection. CI Actions
 use immutable references, and security failures are not silently converted into
 successful builds. Mock tests do not provision cloud infrastructure.
 
-Deployment protections include deletion protection, verified TLS, no forced
+ROSA cluster deletion protection defaults on. Run
+`terraform output cluster_delete_protection` to check the applied setting.
+[Disable protection in a separate apply](docs/OPERATIONS.md#decommission)
+before intentional cluster deletion.
+
+Deployment protections include verified TLS, no forced
 Kubernetes manifest takeover, and no automatic VPC orphan deletion. Retained
 storage is not a backup: plan for restore testing, identity recovery, credential
 rotation, and deliberate retirement from the beginning.

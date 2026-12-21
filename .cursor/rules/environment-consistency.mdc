@@ -36,7 +36,7 @@ environments/<environment>/
 Usage:
 - Phase 1: `terraform apply -var-file=cluster-dev.tfvars`
 - Phase 2: `terraform apply -var-file=cluster-dev.tfvars -var-file=gitops-dev.tfvars`
-- Destroy: `terraform destroy -var-file=cluster-dev.tfvars` (gitops overlay not needed)
+- Decommission: remove cluster-facing layers, apply `cluster_delete_protection = false` separately, then review a destroy plan per `docs/OPERATIONS.md`.
 
 The gitops overlay ONLY contains:
 - `install_gitops = true`

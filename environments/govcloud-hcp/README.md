@@ -15,6 +15,10 @@ unapproved; native capabilities are documented in [the audit](../../docs/RHCS-CA
 - Zero egress is the seed default. Private AWS endpoints are not a substitute for mirroring operators/images or providing all workload dependencies.
 - Manage layers only from a runner that can reach the private API. Protect Terraform state, plans and bootstrap credentials; remove bootstrap access after establishing managed identity.
 
+Keep `cluster_delete_protection = true` for normal use. Before destroy, follow
+the [two-step decommission procedure](../../docs/OPERATIONS.md#decommission).
+Changing the flag only on the destroy command leaves protection in place.
+
 ## Guides
 
 - [Examples and overlay ordering](../../examples/README.md)

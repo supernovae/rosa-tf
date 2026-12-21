@@ -2,6 +2,11 @@
 # ROSA HCP Cluster Module Outputs
 #------------------------------------------------------------------------------
 
+output "cluster_delete_protection" {
+  description = "OCM deletion protection in the RHCS cluster state. Apply false before planning a destroy."
+  value       = rhcs_cluster_rosa_hcp.this.delete_protection
+}
+
 output "cluster_id" {
   description = "ID of the ROSA HCP cluster."
   value       = rhcs_cluster_rosa_hcp.this.id
