@@ -1,7 +1,7 @@
 # Commercial HCP overlay. Verify OpenShift 4.22+ and service eligibility first.
 # Include this during Phase 1 for native activation; keep it in Phase 2 when
 # enabling install_gitops. Wait for CRDs and the default node class to be Ready.
-# AutoNode cannot be disabled after enablement in RHCS 1.7.8.
+# AutoNode cannot be disabled after enablement in RHCS 1.7.14.
 enable_autonode = true
 
 autonode_pools = [{

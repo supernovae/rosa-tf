@@ -150,7 +150,7 @@ output "cluster_summary" {
     private                         = rhcs_cluster_rosa_hcp.this.private
     zero_egress                     = var.zero_egress
     external_auth_providers_enabled = var.external_auth_providers_enabled
-    worker_replicas                 = var.replicas
+    worker_replicas                 = local.initial_replicas
     etcd_encrypted                  = var.etcd_encryption
     type                            = "hcp"
   }

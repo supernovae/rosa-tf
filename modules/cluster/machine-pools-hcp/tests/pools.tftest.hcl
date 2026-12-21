@@ -43,6 +43,24 @@ run "native_reservation_and_tuning" {
     error_message = "Native reservations/tuning must be passed through while preserving deletion failures."
   }
 }
+run "rolling_upgrade_management" {
+  command = plan
+  variables {
+    machine_pools = [{
+      name          = "workers"
+      instance_type = "m6i.xlarge"
+      management    = { type = "Replace", max_surge = "25%", max_unavailable = "0" }
+    }]
+  }
+  assert {
+    condition = (
+      rhcs_hcp_machine_pool.pool["workers"].management.type == "Replace" &&
+      rhcs_hcp_machine_pool.pool["workers"].management.max_surge == "25%" &&
+      rhcs_hcp_machine_pool.pool["workers"].management.max_unavailable == "0"
+    )
+    error_message = "HCP must pass the native upgrade strategy and string limits through to RHCS."
+  }
+}
 run "reject_spot_reservation" {
   command = plan
   variables { machine_pools = [{ name = "bad", instance_type = "m6i.xlarge", spot = { enabled = true }, capacity_reservation_id = "cr-0123456789abcdef0" }] }

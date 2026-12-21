@@ -15,7 +15,7 @@ currently lives in the commercial HCP root, not Classic or GovCloud roots.
 3. The environment alone manages subnet discovery tags after the cluster exists.
 4. Phase two manages Kubernetes NodePools after CRDs and node classes are ready.
 
-RHCS 1.7.8 does **not** support disabling AutoNode once enabled. Do not set
+RHCS 1.7.14 does **not** support disabling AutoNode once enabled. Do not set
 `enable_autonode=false` as an uninstall recipe or remove controller IAM while
 nodes are running. Native cluster upgrades and Karpenter-managed node upgrades
 have different lifecycles; complete required readiness/maintenance checks first.

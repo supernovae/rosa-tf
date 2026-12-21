@@ -29,6 +29,6 @@ ordering and explicit versions, and [security](SECURITY.md) for credentials and
 scan exceptions. Never put state or saved plans in public CI artifacts.
 
 2.0 is a fix-forward release, not a supported in-place 1.x upgrade. Do not tag
-without explicit release approval. Stable RHCS 1.7.8 is adopted;
+without explicit release approval. Stable RHCS 1.7.14 is adopted;
 [release readiness](ROADMAP.md) still requires all four target acceptance results.
 The release workflow checks both metadata and actual provider constraints/locks.

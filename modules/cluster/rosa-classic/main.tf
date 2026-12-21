@@ -22,6 +22,10 @@ data "aws_partition" "current" {}
 # ROSA Classic Cluster
 #------------------------------------------------------------------------------
 
+locals {
+  initial_replicas = var.autoscaling_enabled ? null : var.worker_node_count
+}
+
 resource "rhcs_cluster_rosa_classic" "this" {
   base_dns_domain                     = var.cluster_options.base_dns_domain
   destroy_timeout                     = var.cluster_options.destroy_timeout
@@ -93,7 +97,7 @@ resource "rhcs_cluster_rosa_classic" "this" {
 
   # Worker Configuration
   compute_machine_type = var.compute_machine_type
-  replicas             = var.worker_node_count
+  replicas             = local.initial_replicas
   worker_disk_size     = var.worker_disk_size
   default_mp_labels    = var.default_mp_labels
   autoscaling_enabled  = var.autoscaling_enabled
@@ -130,11 +134,16 @@ resource "rhcs_cluster_rosa_classic" "this" {
 
   # Timeouts - ensure Terraform waits for operations to complete
   wait_for_create_complete   = true
+  wait_for_urls              = var.cluster_options.wait_for_urls
   disable_waiting_in_destroy = false
 
   disable_scp_checks = false
 
   lifecycle {
+    precondition {
+      condition     = var.autoscaling_enabled || (var.min_replicas == null && var.max_replicas == null)
+      error_message = "Initial pool min_replicas and max_replicas require autoscaling_enabled."
+    }
     ignore_changes = [
       # Creation-only field: preserve existing clusters during bootstrap migration.
       admin_credentials,
@@ -171,10 +180,8 @@ resource "time_sleep" "cluster_ready" {
 #------------------------------------------------------------------------------
 # Re-read cluster attributes after the ready wait.
 #
-# The RHCS provider's Create handler may return before the OCM API has
-# populated api_url and console_url (they arrive shortly after state=ready).
-# This data source forces a fresh Read after the 30s settle window,
-# guaranteeing those computed attributes are captured in state.
+# Keep the post-bootstrap read for callers that omit wait_for_urls.
+# Only the native creation wait checks both URLs until the RHCS timeout.
 #------------------------------------------------------------------------------
 
 data "rhcs_cluster_rosa_classic" "info" {

@@ -14,7 +14,7 @@ every environment.
 [RHCS capabilities](docs/RHCS-CAPABILITIES.md)
 
 > **2.0 pre-release:** this is the next-generation, fresh-deployment baseline,
-> using stable RHCS 1.7.8. The repository's 2.0 release is not yet approved or
+> using stable RHCS 1.7.14. The repository's 2.0 release is not yet approved or
 > tagged. **Existing 1.x users should stay on their 1.x branches/tags. New users
 > should choose a tagged 2.0 release once available**; until then, use this branch
 > for evaluation and contribution. There is no supported in-place 1.x state
@@ -33,7 +33,7 @@ every environment.
   OADP recovery, trusted certificates, and workload onboarding through GitOps.
 - **Native provider capabilities, not a parallel implementation.** Typed RHCS
   inputs expose cluster and pool features directly. A checked-in audit accounts
-  for 21 resources and 16 data sources; CI checks schema and input-contract drift.
+  for 23 resources and 16 data sources. CI checks schema and input-contract drift.
 - **Flexible infrastructure and compute.** Create a VPC or bring an existing one,
   use separate HCP account IAM ownership, and add purpose-built worker pools for
   ARM, GPU, storage, or interruption-tolerant Spot workloads where supported.
@@ -54,7 +54,7 @@ region**. Live acceptance for the 2.0 release remains in progress.
 | [GovCloud HCP](environments/govcloud-hcp/README.md) | Red Hat-hosted | Private; FIPS; encrypted; zero-egress default | Separate shared account root |
 | [GovCloud Classic](environments/govcloud-classic/README.md) | In your AWS account | Private; FIPS; encrypted; reviewed service egress | Cluster-scoped roles |
 
-The pinned baseline is **Terraform 1.16.1 and RHCS 1.7.8**; other provider versions
+The pinned baseline is **Terraform 1.16.1 and RHCS 1.7.14**; other provider versions
 and locks are documented in the [provider guide](docs/PROVIDER-UPGRADE.md).
 Select an explicit OpenShift patch offered for your account, region, architecture,
 and chosen layers. Seeds intentionally do not guess a universally supported

@@ -12,7 +12,7 @@ ROOT = Path(__file__).resolve().parents[1]
 def check_provider_files(status):
     """Metadata alone cannot authorize a release of prerelease provider code."""
     paths = subprocess.check_output(
-        ["git", "ls-files", "*versions.tf", "*.terraform.lock.hcl"],
+        ["git", "ls-files", "*.tf", "*.terraform.lock.hcl"],
         cwd=ROOT, text=True,
     ).splitlines()
     checked = 0

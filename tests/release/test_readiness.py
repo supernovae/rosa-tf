@@ -12,7 +12,7 @@ spec.loader.exec_module(gate)
 
 class ReadinessTests(unittest.TestCase):
     def setUp(self):
-        self.ready = dict(target_version="2.0.0", rhcs_version="1.7.8",
+        self.ready = dict(target_version="2.0.0", rhcs_version="1.7.14",
                           status="ready", release_approved=True)
 
     def test_explicit_stable_approval(self):
@@ -20,7 +20,7 @@ class ReadinessTests(unittest.TestCase):
 
     def test_prerelease_blocked_even_when_approved(self):
         with self.assertRaises(ValueError):
-            gate.check("v2.0.0", {**self.ready, "rhcs_version": "1.7.8-prerelease.2"})
+            gate.check("v2.0.0", {**self.ready, "rhcs_version": "1.7.14-prerelease.2"})
 
     def test_missing_approval_blocked(self):
         with self.assertRaises(ValueError):
