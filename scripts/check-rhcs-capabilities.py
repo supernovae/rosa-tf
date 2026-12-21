@@ -41,6 +41,7 @@ def main():
         os.environ.get("TERRAFORM_BIN", "terraform"),
         "-chdir=modules/cluster/rosa-hcp", "providers", "schema", "-json"
     ], cwd=ROOT, text=True))["provider_schemas"]["registry.terraform.io/terraform-redhat/rhcs"]
+    assert writable_fields(provider["provider"]["block"]["attributes"]) == audit["provider_input_fields"], "Unreviewed provider configuration change"
     schema = provider["resource_schemas"]
     data_sources = provider["data_source_schemas"]
     assert set(data_sources) == set(audit["data_sources"]), "Provider data-source inventory changed"

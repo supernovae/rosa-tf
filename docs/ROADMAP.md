@@ -5,7 +5,7 @@ state is not a goal; maintain historical releases separately instead of adding
 compatibility aliases, silent fallbacks or migration fixtures to new features.
 
 Current status is recorded in [release-status.json](../release-status.json):
-development, stable RHCS `1.7.8`, release approval **false**. No 2.0 tag is
+development, stable RHCS `1.7.14`, release approval **false**. No 2.0 tag is
 authorized. The release workflow still requires an explicitly reviewed ready state.
 
 ## Implemented preparation
@@ -24,7 +24,7 @@ authorized. The release workflow still requires an explicitly reviewed ready sta
 
 ## Required before a 2.0 tag
 
-1. Stable RHCS 1.7.8 adoption and final-schema comparison are complete. Recheck
+1. Stable RHCS 1.7.14 adoption and final-schema comparison are complete. Recheck
    release notes if moving to a later stable version.
 2. Keep all exact provider constraints, inventory and cross-platform locks in sync.
 3. Pass formatting, provider validation, fresh-bootstrap, network, pool, route,

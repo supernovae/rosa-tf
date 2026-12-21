@@ -47,9 +47,10 @@ provider "rhcs" {
   # Authentication:
   #   Commercial: use client_id + client_secret (service account)
   #   GovCloud:   use token (offline OCM token)
-  token         = var.ocm_token
-  client_id     = var.rhcs_client_id
-  client_secret = var.rhcs_client_secret
+  token_url     = local.is_govcloud ? "https://sso.openshiftusgov.com/realms/redhat-external/protocol/openid-connect/token" : null
+  token         = local.is_govcloud ? var.ocm_token : null
+  client_id     = local.is_govcloud ? "console-dot" : var.rhcs_client_id
+  client_secret = local.is_govcloud ? null : var.rhcs_client_secret
 }
 
 #------------------------------------------------------------------------------

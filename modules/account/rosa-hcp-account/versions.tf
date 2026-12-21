@@ -12,7 +12,7 @@ terraform {
     }
     rhcs = {
       source  = "terraform-redhat/rhcs"
-      version = "= 1.7.8"
+      version = "= 1.7.14"
     }
     time = {
       source  = "hashicorp/time"

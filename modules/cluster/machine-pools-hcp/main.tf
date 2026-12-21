@@ -6,7 +6,7 @@
 #
 # Key HCP characteristics:
 # - Version must be within n-2 of control plane
-# - Explicit Spot opt-in via RHCS stable RHCS 1.7.8
+# - Explicit Spot opt-in via RHCS
 # - Single subnet per pool
 # - Each pool has its own instance_profile (computed by ROSA)
 #
@@ -83,7 +83,8 @@ resource "rhcs_hcp_machine_pool" "pool" {
     schedule_type = t.schedule_type
   }], each.value.spot.enabled ? [{ key = "rosa-tf.io/spot", value = "true", schedule_type = "NoSchedule" }] : [])
 
-  # Auto-repair configuration
+  # Optional rolling upgrade policy and auto-repair
+  management                   = each.value.management
   auto_repair                  = coalesce(each.value.auto_repair, var.auto_repair)
   kubelet_configs              = each.value.kubelet_configs
   tuning_configs               = each.value.tuning_configs
