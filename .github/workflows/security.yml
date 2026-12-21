@@ -301,6 +301,7 @@ jobs:
     strategy:
       matrix:
         environment:
+          - account-hcp
           - commercial-classic
           - commercial-hcp
           - govcloud-classic

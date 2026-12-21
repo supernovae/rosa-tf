@@ -1,7 +1,7 @@
 # Reviewed two-phase deployment
 
 This is the 2.0 development baseline, not an approved production release or a
-1.x state migration. Stable RHCS `1.7.8` is pinned with verified locks; live
+1.x state migration. Stable RHCS `1.7.14` is pinned with verified locks; live
 acceptance and release approval still precede a 2.0 tag. See the
 [native capability audit](RHCS-CAPABILITIES.md).
 

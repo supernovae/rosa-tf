@@ -22,6 +22,10 @@
 # ROSA HCP Cluster
 #------------------------------------------------------------------------------
 
+locals {
+  initial_replicas = coalesce(var.cluster_options.autoscaling_enabled, false) ? null : var.replicas
+}
+
 resource "rhcs_cluster_rosa_hcp" "this" {
   audit_log_arn                           = var.cluster_options.audit_log_arn
   aws_additional_allowed_principals       = var.cluster_options.aws_additional_allowed_principals
@@ -69,7 +73,7 @@ resource "rhcs_cluster_rosa_hcp" "this" {
   channel_group                = var.cluster_options.channel == null ? var.channel_group : null
   upgrade_acknowledgements_for = var.upgrade_acknowledgements_for
   compute_machine_type         = var.compute_machine_type
-  replicas                     = coalesce(var.cluster_options.autoscaling_enabled, false) ? null : var.replicas
+  replicas                     = local.initial_replicas
 
   # Properties including required rosa_creator_arn and optional zero_egress
   properties = merge(
@@ -137,6 +141,10 @@ resource "rhcs_cluster_rosa_hcp" "this" {
   no_cni                     = false
 
   lifecycle {
+    precondition {
+      condition     = coalesce(var.cluster_options.autoscaling_enabled, false) || (var.cluster_options.min_replicas == null && var.cluster_options.max_replicas == null)
+      error_message = "Initial pool min_replicas and max_replicas require autoscaling_enabled."
+    }
     precondition {
       condition     = var.autonode_role_arn == null ? true : tonumber(split(".", var.openshift_version)[1]) >= 22
       error_message = "The documented Red Hat build of Karpenter path requires OpenShift 4.22 or later."
@@ -221,7 +229,7 @@ resource "random_password" "cluster_admin" {
 # - Fewer configuration options (simplified managed experience)
 # - Works with HCP machine pools that have autoscaling enabled
 #
-# RHCS 1.7.7 documents this HCP endpoint as unavailable. Input validation
+# RHCS 1.7.14 documents this HCP endpoint as unavailable. Input validation
 # rejects enabling this resource until the provider/API supports it.
 # Machine-pool autoscaling (min/max replicas) works without this resource.
 #------------------------------------------------------------------------------

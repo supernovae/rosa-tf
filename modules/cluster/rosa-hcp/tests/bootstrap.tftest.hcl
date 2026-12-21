@@ -96,6 +96,27 @@ run "reject_external_auth_bootstrap" {
   variables { external_auth_providers_enabled = true }
   expect_failures = [rhcs_cluster_rosa_hcp.this]
 }
+run "autoscaled_initial_pool" {
+  command   = plan
+  state_key = "autoscaled"
+  variables {
+    cluster_options = { autoscaling_enabled = true, min_replicas = 3, max_replicas = 6 }
+  }
+  assert {
+    condition = (
+      rhcs_cluster_rosa_hcp.this.autoscaling_enabled &&
+      rhcs_cluster_rosa_hcp.this.min_replicas == 3 &&
+      rhcs_cluster_rosa_hcp.this.max_replicas == 6 &&
+      output.cluster_summary.worker_replicas == null
+    )
+    error_message = "Autoscaled initial pools must use scaling bounds without a fixed worker count."
+  }
+}
+run "reject_bounds_without_autoscaling" {
+  command = plan
+  variables { cluster_options = { min_replicas = 3 } }
+  expect_failures = [rhcs_cluster_rosa_hcp.this]
+}
 run "govcloud_bootstrap" {
   command   = plan
   state_key = "govcloud"

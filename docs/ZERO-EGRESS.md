@@ -7,11 +7,11 @@ the managed control plane remain necessary.
 ## GovCloud defaults and provider support
 
 New `environments/govcloud-hcp` deployments and cluster examples default to
-`zero_egress = true`. The existing stable RHCS **1.7.7** accepts the documented
+`zero_egress = true`. The existing stable RHCS **1.7.14** accepts the documented
 `properties = { zero_egress = "true" }` setting; a preview provider or a GitHub
 feature switch is not needed to represent this request. OCM still decides
 service availability for the account, region and release. See the
-[stable provider schema](https://github.com/terraform-redhat/terraform-provider-rhcs/blob/v1.7.7/docs/resources/cluster_rosa_hcp.md)
+[stable provider schema](https://github.com/terraform-redhat/terraform-provider-rhcs/blob/v1.7.14/docs/resources/cluster_rosa_hcp.md)
 and [Red Hat installation procedure](https://docs.redhat.com/en/documentation/red_hat_openshift_service_on_aws/4/html/install_clusters/rosa-hcp-egress-zero-install).
 
 Confirm the available 4.18 patch **against the GovCloud OCM session**, not the

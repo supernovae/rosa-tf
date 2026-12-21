@@ -135,7 +135,26 @@ create_admin_user               = false  # OAuth server is replaced
 
 ### Post-Cluster Configuration
 
-After the cluster is created, configure the external auth provider:
+Once the cluster is ready, configure a single provider in a secured companion
+state. Supply the cluster ID, issuer and client credentials through your runner.
+Mark the client secret sensitive and protect the state.
+
+```hcl
+resource "rhcs_external_auth_provider" "organization" {
+  cluster                      = var.cluster_id
+  name                         = "organization"
+  issuer_url                   = var.issuer_url
+  issuer_audiences             = [var.console_client_id]
+  claim_mapping_username_claim = "preferred_username"
+  claim_mapping_groups_claim   = "groups"
+  console_client_id            = var.console_client_id
+  console_client_secret        = var.console_client_secret
+}
+```
+
+For an existing provider, [import it](https://github.com/terraform-redhat/terraform-provider-rhcs/blob/v1.7.14/docs/resources/external_auth_provider.md)
+before applying. The API cannot return the client secret. Use the following
+CLI workflow only if Terraform does not own the provider.
 
 ```bash
 # Add external auth provider (example with Entra ID)
