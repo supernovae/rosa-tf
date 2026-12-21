@@ -8,6 +8,14 @@ RHCS pin and release approval. The [release workflow](../.github/workflows/relea
 checks that metadata against the requested tag, provider constraints and locks
 before publishing from `main`.
 
+## 2.0.0 acceptance
+
+On 2026-12-21, the maintainer confirmed completion of live deployment,
+teardown and recovery testing for commercial and GovCloud Classic and HCP,
+including the route, certificate and Spot checks where applicable. The
+maintainer also confirmed completion of the operational review and approved
+the `v2.0.0` release. See [release PR #96](https://github.com/supernovae/rosa-tf/pull/96).
+
 ## Changes in 2.0.0
 
 - Four-root EFS/layer integration and explicit layer support boundaries.
