@@ -1,4 +1,4 @@
-# ROSA Terraform — 2.0 pre-release
+# ROSA Terraform 2.0.0
 
 **A reusable foundation for private OpenShift platforms on AWS commercial and GovCloud.**
 
@@ -13,12 +13,10 @@ every environment.
 [Platform layers](#platform-layers) · [Documentation](#documentation) ·
 [RHCS capabilities](docs/RHCS-CAPABILITIES.md)
 
-> **2.0 pre-release:** this is the next-generation, fresh-deployment baseline,
-> using stable RHCS 1.7.14. The repository's 2.0 release is not yet approved or
-> tagged. **Existing 1.x users should stay on their 1.x branches/tags. New users
-> should choose a tagged 2.0 release once available**; until then, use this branch
-> for evaluation and contribution. There is no supported in-place 1.x state
-> upgrade. See [release readiness](docs/ROADMAP.md).
+> **Start new deployments with [v2.0.0](https://github.com/supernovae/rosa-tf/releases/tag/v2.0.0).**
+> Keep existing 1.x clusters on their current release. Version 2.0 does not
+> support in-place upgrades of 1.x Terraform state. Use separate state for a
+> new cluster and plan workload migration and data recovery before cutover.
 
 ## Why this project
 
@@ -43,9 +41,9 @@ every environment.
 
 ## Support matrix
 
-These are the repository's four deployment targets and seed defaults, **not a
-vendor certification or a guarantee that every feature is available in every
-region**. Live acceptance for the 2.0 release remains in progress.
+The four deployment targets use the following seed defaults. Verify feature
+availability for your region, account and architecture before deployment.
+The matrix does not imply vendor certification.
 
 | Environment root | Control plane | Seed posture | Account IAM lifecycle |
 | --- | --- | --- | --- |
@@ -84,10 +82,9 @@ Important capability boundaries:
 
 ## Quick start
 
-The core workflow is **choose a root → customize a seed → review a plan → apply**.
-The same steps work for commercial and GovCloud clusters. Cloud resources incur
-costs; these are evaluation instructions for the prerelease, not a shortcut
-around account approval or production readiness.
+Choose an environment, customize a seed, review the plan and apply it.
+The same steps work for commercial and GovCloud clusters. Confirm account
+access, regional availability and expected costs before creating resources.
 
 ### 1. Prepare access and choose your target
 
@@ -99,10 +96,10 @@ AWS sessions. Inject commercial RHCS service-account inputs
 tfvars or pasted shell-history secrets.
 
 ```sh
-git clone https://github.com/supernovae/rosa-tf.git
+git clone --branch v2.0.0 https://github.com/supernovae/rosa-tf.git
 cd rosa-tf
 
-# Choose ONE root. After release, check out an approved 2.0 tag first.
+# Choose one environment root.
 ROSA_ENV=commercial-hcp
 # ROSA_ENV=govcloud-hcp
 # ROSA_ENV=commercial-classic
@@ -252,7 +249,7 @@ deployment owner's responsibility. See [security](docs/SECURITY.md),
 | [RHCS capability and ownership audit](docs/RHCS-CAPABILITIES.md) | [Provider baseline and updates](docs/PROVIDER-UPGRADE.md) |
 | [BYO-VPC networking](docs/BYO-VPC.md) | [Zero egress](docs/ZERO-EGRESS.md) · [Security groups](docs/SECURITY-GROUPS.md) |
 | [GitOps onboarding](docs/GITOPS.md) | [Layer architecture](docs/GITOPS-LAYERS-GUIDE.md) |
-| [Day-two operations](docs/OPERATIONS.md) | [Security](docs/SECURITY.md) · [Release roadmap](docs/ROADMAP.md) |
+| [Day-two operations](docs/OPERATIONS.md) | [Security](docs/SECURITY.md) · [Release checklist](docs/ROADMAP.md) |
 
 ## Contributing and license
 

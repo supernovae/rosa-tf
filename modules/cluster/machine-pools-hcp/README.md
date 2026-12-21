@@ -1,6 +1,6 @@
 # HCP machine pools
 
-Native RHCS pools using exact `1.7.14` during 2.0 development.
+Version 2.0 uses native HCP machine pools with RHCS `1.7.14`.
 See [the canonical pool guide](../../../docs/MACHINE-POOLS.md) and
 [Spot overlay](../../../examples/hcp-spot.tfvars) for current schemas.
 

@@ -1,7 +1,7 @@
 {
   "target_version": "2.0.0",
-  "status": "development",
+  "status": "ready",
   "rhcs_version": "1.7.14",
-  "release_approved": false,
+  "release_approved": true,
   "deployment_model": "fix-forward; no supported in-place 1.x upgrade"
 }

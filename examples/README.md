@@ -2,8 +2,8 @@
 
 Examples are seeds/overlays, not ready-to-apply production configurations. Use a
 private cluster base with an explicitly verified regional `openshift_version`.
-The branch pins stable RHCS 1.7.14; repository release approval remains pending;
-see [deployment](../docs/DEPLOYMENT.md). No 1.x migration is supported.
+Version 2.0 pins RHCS 1.7.14 and requires fresh Terraform state. See the
+[deployment guide](../docs/DEPLOYMENT.md) before using these examples.
 
 | Example | Scope and prerequisites |
 | --- | --- |

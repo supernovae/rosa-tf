@@ -18,7 +18,7 @@ Terraform and provider versions checked against stable releases on 2026-12-21.
 
 [RHCS 1.7.14](https://github.com/terraform-redhat/terraform-provider-rhcs/releases/tag/v1.7.14)
 was published on 2026-11-23. The locks include Linux and macOS packages for
-AMD64 and ARM64. Repository release approval remains pending.
+AMD64 and ARM64.
 
 ## Review before applying
 
