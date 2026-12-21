@@ -1,5 +1,5 @@
 # Explicit, fail-closed developer commands. Install approved tools separately.
-.PHONY: help init validate fmt plan apply lint security security-shell security-terraform security-secrets test validate-all pre-commit
+.PHONY: help rosa-versions init validate fmt plan apply lint security security-shell security-terraform security-secrets test validate-all pre-commit
 ENV ?= govcloud-classic
 ENV_DIR = environments/$(ENV)
 TFVARS ?=
@@ -7,7 +7,13 @@ PLAN ?=
 
 help:
 	@echo 'Set ENV to a deployment root; use docs/DEPLOYMENT.md for ordered overlays.'
-	@echo 'Targets: init validate fmt plan apply lint security test pre-commit'
+	@echo 'Targets: rosa-versions init validate fmt plan apply lint security test pre-commit'
+
+rosa-versions:
+	terraform -chdir=helpers/rosa-versions init -backend=false -lockfile=readonly
+	@TF_VAR_ocm_url="$$(rosa whoami | awk '/^OCM API:/ {print $$3}')" \
+	TF_VAR_ocm_token="$$(rosa token)" \
+	terraform -chdir=helpers/rosa-versions plan -input=false
 
 init:
 	terraform -chdir=$(ENV_DIR) init -lockfile=readonly

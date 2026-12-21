@@ -82,23 +82,14 @@ variable "environment" {
 
 variable "openshift_version" {
   type        = string
-  description = "Explicit install version verified for this region and HCP architecture; no default patch is assumed."
-
-  validation {
-    condition     = can(regex("^4\\.[0-9]+\\.[0-9]+$", var.openshift_version))
-    error_message = "OpenShift version must be in format X.Y.Z."
-  }
+  nullable    = false
+  description = "Explicit patch from the target RHCS catalog. Verify region and layer support before deployment. See docs/DEPLOYMENT.md."
 }
 
 variable "machine_pool_version" {
   type        = string
-  description = "Explicit install version verified for the selected region and architecture. No default patch is assumed; see docs/DEPLOYMENT.md."
   default     = null
-
-  validation {
-    condition     = var.machine_pool_version == null || can(regex("^4\\.[0-9]+\\.[0-9]+$", var.machine_pool_version))
-    error_message = "Machine pool version must be null or in format X.Y.Z."
-  }
+  description = "Optional HCP pool patch. Defaults to the observed control plane version. Upgrade the control plane first, refresh, then review pool targets."
 }
 
 variable "channel_group" {

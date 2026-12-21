@@ -122,28 +122,11 @@ resource "null_resource" "validate_gitops_config" {
 data "aws_caller_identity" "current" {}
 data "aws_partition" "current" {}
 
-data "aws_availability_zones" "available" {
-  state = "available"
-  filter {
-    name   = "opt-in-status"
-    values = ["opt-in-not-required"]
-  }
-}
+module "automatic_azs" {
+  source = "../../modules/networking/availability-zones"
+  count  = !local.is_byo_vpc && var.availability_zones == null ? 1 : 0
 
-# Filter AZs that support the instance types we need (proxy for NAT Gateway support)
-# Some AZs don't support NAT Gateway or many instance types
-data "aws_ec2_instance_type_offerings" "available" {
-  filter {
-    name   = "instance-type"
-    values = ["m6i.xlarge"] # Standard ROSA worker type
-  }
-
-  filter {
-    name   = "location"
-    values = data.aws_availability_zones.available.names
-  }
-
-  location_type = "availability-zone"
+  az_count = local.az_count
 }
 
 #------------------------------------------------------------------------------
@@ -195,18 +178,8 @@ locals {
   # Verify we're in GovCloud
   is_govcloud = local.partition == "aws-us-gov"
 
-  # AZs that support both general availability AND required instance types
-  # This filters out AZs that don't support NAT Gateway
-  supported_azs = sort(distinct(data.aws_ec2_instance_type_offerings.available.locations))
-
-  # HCP uses only private subnets (control plane in Red Hat's account)
-  az_count = var.multi_az ? 3 : 1
-
-  availability_zones = var.availability_zones != null ? var.availability_zones : slice(
-    local.supported_azs,
-    0,
-    min(local.az_count, length(local.supported_azs))
-  )
+  az_count           = var.multi_az ? 3 : 1
+  availability_zones = length(module.automatic_azs) > 0 ? module.automatic_azs[0].names : var.availability_zones
 
   # Network configuration
   private_subnet_cidrs = var.private_subnet_cidrs != null ? var.private_subnet_cidrs : [
@@ -467,6 +440,16 @@ module "additional_security_groups" {
 #------------------------------------------------------------------------------
 # ROSA HCP Cluster
 #------------------------------------------------------------------------------
+
+# Check the pins at plan time, independently of IAM and network creation.
+module "rosa_versions" {
+  source               = "../../modules/cluster/rosa-versions"
+  hosted_cp            = true
+  channel_group        = var.channel_group
+  channel              = var.cluster_options.channel
+  openshift_version    = var.openshift_version
+  machine_pool_version = var.machine_pool_version
+}
 
 module "rosa_cluster" {
   cluster_options           = var.cluster_options

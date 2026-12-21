@@ -114,34 +114,13 @@ variable "availability_zones" {
 
 variable "openshift_version" {
   type        = string
-  description = "Explicit install version verified for the selected region and architecture. No default patch is assumed; see docs/DEPLOYMENT.md."
-
-  validation {
-    condition     = can(regex("^4\\.[0-9]+\\.[0-9]+$", var.openshift_version))
-    error_message = "OpenShift version must be in x.y.z format (X.Y.Z). Run 'rosa list versions' to see available versions."
-  }
+  nullable    = false
+  description = "Explicit patch from the target RHCS catalog. Verify region and layer support before deployment. See docs/DEPLOYMENT.md."
 }
 
 variable "channel_group" {
   type        = string
-  description = <<-EOT
-    Update channel group for the cluster. Only two options are supported:
-
-    - "eus" (default): Extended Update Support - Recommended for GovCloud/FedRAMP.
-      Provides extended lifecycle support for even-numbered releases (4.16, 4.18, etc).
-      EUS releases receive security patches and critical fixes for up to 24 months.
-
-    - "stable": Standard support channel for all releases.
-      Use this when upgrading to odd-numbered releases (4.15, 4.17, etc) or when
-      you want access to the latest features without EUS lifecycle.
-
-    LIFECYCLE GUIDANCE:
-    - Start with channel_group = "eus" and openshift_version = "4.18"
-    - When ready to upgrade beyond EUS, change to channel_group = "stable"
-    - After upgrading to the next EUS version (e.g., 4.20), switch back to "eus"
-
-    See: https://access.redhat.com/support/policy/updates/openshift-eus
-  EOT
+  description = "Use the GovCloud catalog for EUS or stable. Review cryptographic module validation separately from channel selection. See docs/FEDRAMP.md."
   default     = "eus"
 
   validation {

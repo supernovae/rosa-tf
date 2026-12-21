@@ -147,3 +147,20 @@ run "bootstrap_disabled" {
     error_message = "Disabling bootstrap on a new cluster must omit credentials and credential outputs."
   }
 }
+
+run "hcp_new_major" {
+  command   = apply
+  state_key = "new_major"
+  variables {
+    openshift_version = "5.0.4"
+    autonode_role_arn = "arn:aws:iam::123456789012:role/test-Karpenter"
+  }
+  override_resource {
+    target = rhcs_cluster_rosa_hcp.this
+    values = { current_version = "5.0.4" }
+  }
+  assert {
+    condition     = rhcs_cluster_rosa_hcp.this.version == "5.0.4" && output.version_info.min_machine_pool_version == "5.0.0"
+    error_message = "A new major must pass the 4.22 minimum and must not produce a negative minor or a 4.x pool floor."
+  }
+}

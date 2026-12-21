@@ -59,36 +59,14 @@ variable "environment" {
 
 variable "openshift_version" {
   type        = string
-  description = "Explicit install version verified for the selected region and architecture. No default patch is assumed; see docs/DEPLOYMENT.md."
-
-  validation {
-    condition     = can(regex("^4\\.[0-9]+\\.[0-9]+$", var.openshift_version))
-    error_message = "OpenShift version must be in format X.Y.Z."
-  }
+  nullable    = false
+  description = "Explicit patch from the target RHCS catalog. Verify region and layer support before deployment. See docs/DEPLOYMENT.md."
 }
 
 variable "machine_pool_version" {
   type        = string
-  description = <<-EOT
-    OpenShift version for machine pools.
-    
-    Default: Same as openshift_version (control plane).
-    
-    For upgrades, HCP allows control plane and machine pools to be at
-    different versions (machine pools must be within n-2 of control plane).
-    
-    Upgrade workflow:
-      1. Update openshift_version → control plane upgrades
-      2. Update machine_pool_version → machine pools upgrade
-    
-    Set to null to use openshift_version (default, keeps in sync).
-  EOT
   default     = null
-
-  validation {
-    condition     = var.machine_pool_version == null || can(regex("^4\\.[0-9]+\\.[0-9]+$", var.machine_pool_version))
-    error_message = "Machine pool version must be null or in format X.Y.Z."
-  }
+  description = "Optional HCP pool patch. Defaults to the observed control plane version. Upgrade the control plane first, refresh, then review pool targets."
 }
 
 variable "channel_group" {

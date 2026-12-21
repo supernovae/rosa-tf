@@ -4,6 +4,20 @@
 
 This guide covers how to deploy and operate this ROSA Terraform framework in a FedRAMP-controlled environment. It is intended for organizations operating under **FedRAMP High**, **DoD IL4/IL5**, **NIST 800-53**, or similar regulatory controls.
 
+## GovCloud version selection
+
+All ROSA GovCloud clusters run in FIPS mode. A release appearing in the
+[RHCS catalog](DEPLOYMENT.md#select-an-openshift-version) does not establish
+the validation status of its cryptographic modules.
+
+[Red Hat’s GovCloud FIPS guidance](https://access.redhat.com/kb/7148666)
+describes 4.18 modules as approved or under implementation testing. It lists
+4.19 through 4.22 as additional options from October 31, 2026, with formal
+FIPS 140-3 validation still pending at publication. Check the current CMVP
+status and document any required risk acceptance for the target workload.
+Verify the exact patch in the GovCloud session for each architecture and
+channel group. Keep FIPS enabled for every selection.
+
 ## Virtual machine workloads
 
 The [Virtualization guide](VIRTUALIZATION.md) requires explicit vendor support
@@ -37,6 +51,7 @@ the current OADP support gate; do not bypass it for GovCloud deployments.
 ## Table of Contents
 
 - [Overview](#overview)
+- [GovCloud version selection](#govcloud-version-selection)
 - [Virtual machine workloads](#virtual-machine-workloads)
 - [Application and VM recovery](#application-and-vm-recovery)
 - [GovCloud HCP zero-egress default](#govcloud-hcp-zero-egress-default)

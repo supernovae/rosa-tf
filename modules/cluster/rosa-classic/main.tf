@@ -45,8 +45,6 @@ resource "rhcs_cluster_rosa_classic" "this" {
   name = var.cluster_name
 
   # OpenShift Version and Channel Group
-  # - Use channel_group = "eus" for Extended Update Support (4.14, 4.16, 4.18)
-  # - Use channel_group = "stable" when upgrading through odd releases (4.15, 4.17)
   version                      = var.openshift_version
   channel_group                = var.cluster_options.channel == null ? var.channel_group : null
   upgrade_acknowledgements_for = var.upgrade_acknowledgements_for

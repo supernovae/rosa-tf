@@ -102,13 +102,17 @@ output "external_auth_providers_enabled" {
 # Version Drift Information
 #------------------------------------------------------------------------------
 
+locals {
+  observed_version = split(".", rhcs_cluster_rosa_hcp.this.current_version)
+}
+
 output "version_info" {
   description = "Version information for upgrade planning."
   value = {
     control_plane_version    = var.openshift_version
-    min_machine_pool_version = "4.${tonumber(split(".", rhcs_cluster_rosa_hcp.this.current_version)[1]) - 2}.0"
+    min_machine_pool_version = "${local.observed_version[0]}.${max(0, tonumber(local.observed_version[1]) - 2)}.0"
     channel_group            = var.channel_group
-    version_drift_note       = "Machine pools must be within n-2 of control plane version"
+    version_drift_note       = "Local skew checks require the same major and at most two minors behind. Verify the actual patch with RHCS."
   }
 }
 

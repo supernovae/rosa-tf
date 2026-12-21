@@ -102,15 +102,8 @@ variable "operator_role_prefix" {
 
 variable "openshift_version" {
   type        = string
-  description = <<-EOT
-    OpenShift version for the cluster.
-    For HCP, use the version without the 'openshift-v' prefix (e.g., "4.16.0").
-  EOT
-
-  validation {
-    condition     = can(regex("^4\\.[0-9]+\\.[0-9]+$", var.openshift_version))
-    error_message = "OpenShift version must be in format X.Y.Z (e.g., 4.16.0)."
-  }
+  nullable    = false
+  description = "Explicit OpenShift patch from the RHCS HCP catalog, without the openshift-v prefix."
 }
 
 variable "channel_group" {

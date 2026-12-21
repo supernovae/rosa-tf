@@ -115,30 +115,11 @@ resource "null_resource" "validate_gitops_config" {
 # Data Sources
 #------------------------------------------------------------------------------
 
-data "aws_availability_zones" "available" {
-  state = "available"
+module "automatic_azs" {
+  source = "../../modules/networking/availability-zones"
+  count  = !local.is_byo_vpc && var.availability_zones == null ? 1 : 0
 
-  # Filter to only AZs that are fully opted-in (excludes Local Zones, Wavelength, etc.)
-  filter {
-    name   = "opt-in-status"
-    values = ["opt-in-not-required"]
-  }
-}
-
-# Filter AZs that support the instance types we need (proxy for NAT Gateway support)
-# Some AZs don't support NAT Gateway or many instance types
-data "aws_ec2_instance_type_offerings" "available" {
-  filter {
-    name   = "instance-type"
-    values = ["m6i.xlarge"] # Standard ROSA worker type
-  }
-
-  filter {
-    name   = "location"
-    values = data.aws_availability_zones.available.names
-  }
-
-  location_type = "availability-zone"
+  az_count = local.az_count
 }
 
 data "aws_caller_identity" "current" {}
@@ -191,19 +172,8 @@ locals {
   partition   = data.aws_partition.current.partition
   is_govcloud = local.partition == "aws-us-gov"
 
-  # AZs that support both general availability AND required instance types
-  # This filters out AZs that don't support NAT Gateway
-  supported_azs = sort(distinct(data.aws_ec2_instance_type_offerings.available.locations))
-
-  # Determine AZ count based on deployment mode
-  az_count = var.multi_az ? 3 : 1
-
-  # Use provided AZs or auto-select from supported AZs
-  availability_zones = var.availability_zones != null ? var.availability_zones : slice(
-    local.supported_azs,
-    0,
-    min(local.az_count, length(local.supported_azs))
-  )
+  az_count           = var.multi_az ? 3 : 1
+  availability_zones = length(module.automatic_azs) > 0 ? module.automatic_azs[0].names : var.availability_zones
 
   # Account and operator role prefixes (cluster-scoped)
   # ROSA Classic uses cluster-scoped roles - each cluster has its own roles
@@ -213,7 +183,6 @@ locals {
   operator_role_prefix = coalesce(var.operator_role_prefix, var.cluster_name)
 
   # OpenShift version - use provided value directly
-  # To find available versions, run: rosa list versions --channel-group=eus
   openshift_version = var.openshift_version
 
   # Calculate subnet CIDRs based on AZ count
@@ -508,6 +477,15 @@ module "additional_security_groups" {
 # Deploys the ROSA Classic cluster with PrivateLink, FIPS, and STS
 # This is intentionally created LAST after all infrastructure is ready
 #------------------------------------------------------------------------------
+
+# Check the pins at plan time, independently of IAM and network creation.
+module "rosa_versions" {
+  source            = "../../modules/cluster/rosa-versions"
+  hosted_cp         = false
+  channel_group     = var.channel_group
+  channel           = var.cluster_options.channel
+  openshift_version = var.openshift_version
+}
 
 module "rosa_cluster" {
   cluster_options           = var.cluster_options

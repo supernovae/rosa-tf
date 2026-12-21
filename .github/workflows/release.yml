@@ -56,6 +56,8 @@ jobs:
       - run: terraform -chdir=modules/cluster/machine-pools test
       - run: terraform -chdir=modules/cluster/autonode-pool init -backend=false -lockfile=readonly
       - run: terraform -chdir=modules/cluster/autonode-pool test
+      - run: terraform -chdir=helpers/rosa-versions init -backend=false -lockfile=readonly
+      - run: terraform -chdir=helpers/rosa-versions test
       - run: terraform -chdir=examples/rhcs-companion-resources init -backend=false -lockfile=readonly
       - run: terraform -chdir=examples/rhcs-companion-resources validate
 
