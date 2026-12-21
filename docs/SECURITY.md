@@ -1,7 +1,7 @@
 # Secure deployment and verification
 
-This repository is 2.0 development infrastructure code, not a certification or a
-production support guarantee. Start with [deployment](DEPLOYMENT.md),
+Version 2.0 provides infrastructure code. Each deployment needs its own
+security and compliance review. Start with [deployment](DEPLOYMENT.md),
 [release gates](ROADMAP.md), and [FedRAMP responsibilities](FEDRAMP.md).
 
 ## Controls and boundaries

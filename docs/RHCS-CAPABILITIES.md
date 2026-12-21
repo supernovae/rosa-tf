@@ -1,7 +1,7 @@
 # RHCS capability and ownership audit
 
 The baseline is [stable RHCS 1.7.14](https://github.com/terraform-redhat/terraform-provider-rhcs/tree/v1.7.14),
-published 2026-11-23. Repository 2.0 readiness is still unapproved.
+published 2026-11-23.
 
 ## Coverage without a second provider implementation
 

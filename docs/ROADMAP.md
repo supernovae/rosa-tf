@@ -1,14 +1,14 @@
-# 2.0 release readiness
+# 2.0 release checklist
 
-2.0 is a fix-forward fresh-deployment release. Backward compatibility with 1.x
-state is not a goal; maintain historical releases separately instead of adding
-compatibility aliases, silent fallbacks or migration fixtures to new features.
+Version 2.0 requires fresh Terraform state. Maintain 1.x deployments on their
+existing release and plan workload and data migration separately.
 
-Current status is recorded in [release-status.json](../release-status.json):
-development, stable RHCS `1.7.14`, release approval **false**. No 2.0 tag is
-authorized. The release workflow still requires an explicitly reviewed ready state.
+[Release metadata](../release-status.json) records the target version, exact
+RHCS pin and release approval. The [release workflow](../.github/workflows/release.yml)
+checks that metadata against the requested tag, provider constraints and locks
+before publishing from `main`.
 
-## Implemented preparation
+## Changes in 2.0.0
 
 - Four-root EFS/layer integration and explicit layer support boundaries.
 - Stable RHCS pin with Linux/macOS provider checksums.
@@ -22,7 +22,7 @@ authorized. The release workflow still requires an explicitly reviewed ready sta
 - No migration-only NetApp Delete-policy classes; retained classes are the baseline.
 - Immutable CI Action references, enforced scans and a stable-release gate.
 
-## Required before a 2.0 tag
+## Required before tagging
 
 1. Stable RHCS 1.7.14 adoption and final-schema comparison are complete. Recheck
    release notes if moving to a later stable version.
@@ -41,7 +41,7 @@ authorized. The release workflow still requires an explicitly reviewed ready sta
 No timer or automatic dependency update may bypass this checklist. Native
 resource presence in RHCS is not a promise that every region enables its API.
 
-## Preparation verification
+## Verification scope
 
 Local checks cover all four roots with no Terraform validation warnings, mocked
 bootstrap/pool/route/network/storage behavior, layer templates and pinned release
@@ -50,6 +50,6 @@ ShellCheck and local documentation file links. The module Checkov scan passes
 with the checked-in policy configuration; public-ingress and administrative-IAM
 checks are no longer globally exempted.
 
-Full hosted CI vulnerability/secret scans and real regional deployment, Spot
-interruption, certificate rotation and restore acceptance are still required.
-These local checks are not a production support or compliance certification.
+Hosted CI runs vulnerability and secret scans. Record live acceptance
+separately from automated results. Passing CI does not certify production
+support, regional eligibility or compliance.

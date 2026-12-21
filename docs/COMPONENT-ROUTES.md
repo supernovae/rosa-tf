@@ -1,6 +1,6 @@
 # Native ROSA component routes
 
-The 2.0 development branch pins RHCS `1.7.14` and uses its native
+Version 2.0 pins RHCS `1.7.14` and uses its native
 default-ingress resources. Classic accepts `console`, `downloads`, `oauth`;
 HCP accepts **console and downloads only**. These are platform component routes,
 not the cert-manager layer's separate scoped application IngressController.

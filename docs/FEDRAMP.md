@@ -1,6 +1,8 @@
 # FedRAMP Deployment Guide
 
-> 2.0 is a fix-forward development baseline, not an authorized deployment or a supported 1.x upgrade. Stable RHCS 1.7.14 is pinned; live acceptance and release approval remain required. See [deployment](DEPLOYMENT.md) and [release criteria](ROADMAP.md).
+> Version 2.0 requires fresh state and pins RHCS 1.7.14. Each deployment
+> requires its own authorization. See [deployment](DEPLOYMENT.md) and
+> [release criteria](ROADMAP.md).
 
 This guide covers how to deploy and operate this ROSA Terraform framework in a FedRAMP-controlled environment. It is intended for organizations operating under **FedRAMP High**, **DoD IL4/IL5**, **NIST 800-53**, or similar regulatory controls.
 

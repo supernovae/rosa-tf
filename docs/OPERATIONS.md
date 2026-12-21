@@ -1,7 +1,7 @@
 # Safe operations
 
-Use the [two-phase deployment guide](DEPLOYMENT.md). This 2.0 branch is a
-development baseline and does not support applying over 1.x production state.
+Use the [two-phase deployment guide](DEPLOYMENT.md) for new 2.0 clusters.
+Do not apply 2.0 to existing 1.x state.
 
 ## Plans, state and credentials
 

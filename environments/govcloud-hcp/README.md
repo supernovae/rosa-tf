@@ -1,9 +1,9 @@
 # GovCloud ROSA HCP
 
-This is a **2.0 development / fix-forward** root, not a supported 1.x upgrade.
-Read [deployment and prerequisites](../../docs/DEPLOYMENT.md) before planning.
-RHCS is pinned to stable `1.7.14`. Repository 2.0 release readiness remains
-unapproved; native capabilities are documented in [the audit](../../docs/RHCS-CAPABILITIES.md).
+Use `v2.0.0` for new deployments with fresh state. In-place upgrades from
+1.x are unsupported. Read [deployment and prerequisites](../../docs/DEPLOYMENT.md)
+before planning. The [capability audit](../../docs/RHCS-CAPABILITIES.md)
+covers the pinned RHCS provider version `1.7.14`.
 
 ## Deployment contract
 
