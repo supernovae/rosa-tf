@@ -19,9 +19,16 @@ variable "component_routes_ready" {
 
 variable "cluster_delete_protection" {
   type        = bool
-  description = "OCM deletion protection; disable only in a separately reviewed decommission apply."
-  default     = true
+  description = "OCM cluster deletion protection (defaults to true). Apply false separately before destroy."
+  default     = null
 }
+
+variable "delete_protection" {
+  type        = bool
+  description = "RHCS alias for cluster_delete_protection. Use one name or set both to the same value."
+  default     = null
+}
+
 module "component_routes" {
   source                 = "../../modules/cluster/component-routes"
   count                  = var.install_gitops && length(var.component_routes) > 0 ? 1 : 0

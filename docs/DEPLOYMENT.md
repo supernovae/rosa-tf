@@ -96,8 +96,11 @@ terraform apply reviewed.tfplan
 
 Keep `install_gitops = false` in Phase 1. No cluster-facing provider should create
 platform resources while the cluster endpoint/identity is still being established.
-Cluster deletion protection defaults on. This is not permission to remove data
-protection merely because a plan proposes replacement.
+Cluster deletion protection defaults on. Keep `cluster_delete_protection = true`
+in the base and verify with `terraform output cluster_delete_protection` after
+apply. Check private tfvars for `delete_protection`, now an accepted alias.
+Investigate unexpected replacements. For intentional removal, follow the
+[decommission procedure](OPERATIONS.md#decommission).
 
 ## Phase 2: platform, then workloads
 

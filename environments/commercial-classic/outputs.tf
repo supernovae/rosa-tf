@@ -2,6 +2,11 @@
 # Cluster Outputs
 #------------------------------------------------------------------------------
 
+output "cluster_delete_protection" {
+  description = "OCM deletion protection in the RHCS cluster state. Apply false before planning a destroy."
+  value       = module.rosa_cluster.cluster_delete_protection
+}
+
 output "cluster_id" {
   description = "The unique identifier of the ROSA cluster."
   value       = module.rosa_cluster.cluster_id
